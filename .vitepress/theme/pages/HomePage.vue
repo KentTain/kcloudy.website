@@ -208,16 +208,6 @@ const scenes = [
   background: var(--xy-hero-gradient);
 }
 
-.xy-hero::after {
-  /* 渐变向白色溶解，衔接正文画布 */
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 180px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 100%);
-  pointer-events: none;
-}
-
 .xy-hero__content {
   position: relative;
   z-index: 1;

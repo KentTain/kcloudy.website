@@ -1,7 +1,21 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 
+const scrolled = ref(false);
 const menuOpen = ref(false);
+
+function onScroll() {
+  scrolled.value = window.scrollY > 24;
+}
+
+onMounted(() => {
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll);
+});
 
 const navLinks = [
   { text: '产品能力', href: '/#capabilities' },
@@ -13,7 +27,7 @@ const navLinks = [
 
 <template>
   <div class="xy-marketing xy-marketing-root">
-    <header class="xy-header">
+    <header class="xy-header" :class="{ 'xy-header--solid': scrolled || menuOpen }">
       <div class="xy-header__inner">
         <a class="xy-brand" href="/">
           <img src="/logo.png" alt="鑫亚咨询" class="xy-brand__logo" />
@@ -81,9 +95,42 @@ const navLinks = [
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 40;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* 顶部态：透明底 + 白字，压在营销页深色 hero 上 */
+.xy-header .xy-brand__name,
+.xy-header .xy-nav__link,
+.xy-header .xy-menu-btn span {
+  color: #fff;
+}
+
+.xy-header .xy-menu-btn span {
+  background: #fff;
+}
+
+.xy-header .xy-nav__link:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* 滚动/开菜单后：白底深字 */
+.xy-header--solid {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
   box-shadow: inset 0 -1px 0 var(--xy-border);
+}
+
+.xy-header--solid .xy-brand__name,
+.xy-header--solid .xy-nav__link {
+  color: var(--xy-ink);
+}
+
+.xy-header--solid .xy-menu-btn span {
+  background: var(--xy-ink);
+}
+
+.xy-header--solid .xy-nav__link:hover {
+  background: rgba(35, 39, 46, 0.06);
 }
 
 .xy-header__inner {
@@ -112,7 +159,6 @@ const navLinks = [
 .xy-brand__name {
   font-size: 21px;
   font-weight: 700;
-  color: var(--xy-ink);
   letter-spacing: -0.01em;
 }
 
@@ -127,13 +173,8 @@ const navLinks = [
   border-radius: 8px;
   font-size: 17px;
   font-weight: 550;
-  color: var(--xy-ink);
   text-decoration: none;
-  transition: background-color 0.15s ease;
-}
-
-.xy-nav__link:hover {
-  background: rgba(35, 39, 46, 0.06);
+  transition: background-color 0.15s ease, color 0.25s ease;
 }
 
 .xy-cta {
@@ -171,7 +212,6 @@ const navLinks = [
   width: 20px;
   height: 2px;
   border-radius: 2px;
-  background: var(--xy-ink);
 }
 
 .xy-main {

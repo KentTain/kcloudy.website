@@ -94,16 +94,6 @@ const contacts = [
   background: var(--xy-hero-gradient);
 }
 
-.xy-about-hero::after {
-  /* 渐变向白色溶解，衔接正文画布 */
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 120px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 100%);
-  pointer-events: none;
-}
-
 .xy-about-hero__inner {
   position: relative;
   z-index: 1;

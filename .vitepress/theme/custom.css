@@ -14,12 +14,7 @@
   --xy-hero-1: #131a3d;
   --xy-hero-2: #2b2461;
   --xy-brand-gradient: linear-gradient(120deg, var(--xy-sky), var(--xy-violet));
-  --xy-hero-gradient: linear-gradient(
-    165deg,
-    var(--xy-hero-1) 0%,
-    var(--xy-hero-2) 52%,
-    rgba(43, 36, 97, 0) 100%
-  );
+  --xy-hero-gradient: linear-gradient(165deg, var(--xy-hero-1) 0%, var(--xy-hero-2) 100%);
 
   /* VitePress 文档区品牌色 → 天蓝 */
   --vp-c-brand-1: #0284c7;
