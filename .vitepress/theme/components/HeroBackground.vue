@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import GradientBlinds from './vuebits/GradientBlinds.vue';
+import Aurora from './vuebits/Aurora.vue';
 
 defineProps<{
   /** 无 GPU / 降级时显示的静态渐变兜底 */
@@ -14,15 +14,12 @@ defineProps<{
       :style="fallbackGradient ? { background: fallbackGradient } : undefined"
     />
     <ClientOnly>
-      <GradientBlinds
+      <Aurora
         class="xy-hero-bg__canvas"
-        :gradient-colors="['#131a3d', '#38bdf8', '#c9b6fb', '#c9b6fb']"
-        :blind-count="24"
-        :angle="30"
-        :noise="0.35"
-        :distort-amount="0.25"
-        spotlight-radius="0.4"
-        mix-blend-mode="screen"
+        :color-stops="['#131a3d', '#38bdf8', '#c9b6fb']"
+        :amplitude="1.0"
+        :blend="0.5"
+        :speed="0.8"
       />
     </ClientOnly>
   </div>
@@ -41,7 +38,7 @@ defineProps<{
   background:
     radial-gradient(120% 90% at 15% 10%, rgba(56, 189, 248, 0.28) 0%, rgba(56, 189, 248, 0) 55%),
     radial-gradient(120% 90% at 85% 25%, rgba(201, 182, 251, 0.32) 0%, rgba(201, 182, 251, 0) 60%),
-    linear-gradient(165deg, #131a3d 0%, #c9b6fb 100%);
+    linear-gradient(165deg, #131a3d 0%, #2b2461 80%, #c9b6fb 100%);
 }
 
 .xy-hero-bg__canvas {
