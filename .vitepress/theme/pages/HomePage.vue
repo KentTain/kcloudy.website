@@ -3,7 +3,9 @@ import AnimatedContent from '../components/vuebits/AnimatedContent.vue';
 import BlurText from '../components/vuebits/BlurText.vue';
 import CountUp from '../components/vuebits/CountUp.vue';
 import DecryptedText from '../components/vuebits/DecryptedText.vue';
+import GlareHover from '../components/vuebits/GlareHover.vue';
 import GradientText from '../components/vuebits/GradientText.vue';
+import SpotlightCard from '../components/vuebits/SpotlightCard.vue';
 import HeroBackground from '../components/HeroBackground.vue';
 
 const stats = [
@@ -146,13 +148,13 @@ const scenes = [
             :initial-opacity="0"
             class="xy-cap-cell"
           >
-            <article class="xy-card">
+            <SpotlightCard class-name="xy-card" spotlight-color="rgba(56, 189, 248, 0.14)">
               <img :src="cap.img" :alt="cap.title" class="xy-card__img" loading="lazy" />
               <div class="xy-card__body">
                 <h3 class="xy-card__title">{{ cap.title }}</h3>
                 <p class="xy-card__desc">{{ cap.desc }}</p>
               </div>
-            </article>
+            </SpotlightCard>
           </AnimatedContent>
         </div>
       </div>
@@ -179,7 +181,19 @@ const scenes = [
               <p class="xy-scene__desc">{{ scene.desc }}</p>
               <a href="/handbook/scene/" class="xy-scene__link">查看场景剧本 →</a>
             </div>
-            <img :src="scene.img" :alt="scene.title" class="xy-scene__img" loading="lazy" />
+            <GlareHover
+              class-name="xy-scene-glare"
+              width="100%"
+              height="auto"
+              background="transparent"
+              border-radius="16px"
+              border-color="var(--xy-border)"
+              :glare-size="320"
+              :glare-opacity="0.4"
+              :transition-duration="800"
+            >
+              <img :src="scene.img" :alt="scene.title" class="xy-scene__img xy-scene__img--flat" loading="lazy" />
+            </GlareHover>
           </AnimatedContent>
         </div>
       </div>
@@ -402,9 +416,16 @@ const scenes = [
 
 .xy-scene__img {
   width: 100%;
-  border-radius: 16px;
-  border: 1px solid var(--xy-border);
   display: block;
+}
+
+.xy-scene__img--flat {
+  border: none;
+  border-radius: 0;
+}
+
+.xy-scene-glare {
+  cursor: default;
 }
 
 /* CTA 带状区 */
