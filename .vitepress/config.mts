@@ -74,7 +74,31 @@ export default withMermaid(
       // （vitepress 自身在 exclude 列表导致扫描器不跟进），漏优化会以原始
       // UMD 形式被引用并报 "does not provide an export named 'default'"
       // pnpm 严格布局下 dayjs 需写全依赖链（vitepress 自身 exclude 导致扫描不跟进）
-      optimizeDeps: { include: ['vitepress > dayjs'] },
+      //
+      // mermaid 的 CJS 依赖族同理：vitepress-plugin-mermaid 注入的是裸名
+      // include（"@braintree/sanitize-url" 等），非项目直接依赖在 pnpm 布局下
+      // 根解析不到被静默丢弃 → 原始 CJS 被 mermaid 的 raw chunk 具名导入报
+      // "does not provide an export named 'sanitizeUrl'"，须逐项写链式路径
+      optimizeDeps: {
+        include: [
+          'vitepress > dayjs',
+          'mermaid > @braintree/sanitize-url',
+          'mermaid > dayjs',
+          'mermaid > cytoscape-cose-bilkent',
+          'mermaid > cytoscape-fcose',
+          'mermaid > fastdom',
+          'mermaid > fastdom/extensions/fastdom-promised.js',
+          'mermaid > katex',
+        ],
+      },
+      // 插件只别名了 advancedFormat/isoWeek 两个 dayjs 插件，mermaid 还引用
+      // duration/customParseFormat，漏别名会以 CJS raw 形态被 default 导入炸掉
+      resolve: {
+        alias: {
+          'dayjs/plugin/duration.js': 'dayjs/esm/plugin/duration',
+          'dayjs/plugin/customParseFormat.js': 'dayjs/esm/plugin/customParseFormat',
+        },
+      },
     },
   })
 );

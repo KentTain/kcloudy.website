@@ -17,7 +17,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const websiteRoot = path.resolve(fileURLToPath(new URL('.', import.meta.url)), '..');
-const handbookSrc = path.resolve(websiteRoot, '../../../../docs/handbook');
+// 真源目录：本地开发取仓根 docs/handbook；Docker 构建经 HANDBOOK_SRC 指向镜像内拷贝
+const handbookSrc = process.env.HANDBOOK_SRC
+  ? path.resolve(process.env.HANDBOOK_SRC)
+  : path.resolve(websiteRoot, '../../../../docs/handbook');
 const handbookDest = path.join(websiteRoot, 'handbook');
 const assetsPublic = path.join(websiteRoot, 'public', 'handbook', 'assets');
 const sidebarDest = path.join(websiteRoot, '.vitepress', 'sidebar.data.ts');
