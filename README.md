@@ -26,10 +26,13 @@ pnpm preview   # 预览构建产物（默认 4173；注意 sirv 启动时预扫�
 
 ## 部署
 
-构建产物 `.vitepress/dist/` 为纯静态站，nginx 挂 www.kcloudy.com：
+**自动化（已接入发布线）**：main push 触发 `.github/workflows/release.yml`——compose 构建 `website` 镜像（同 TAG）、冒烟（/health + 产物结构断言）、推 ACR，随后 SSH master 重启 `docker-compose.website.yml`（publish 仓，`.env.website` 的 VERSION 自动 bump）并纳入健康检查。
+
+**手动构建**：仓根 `docker build -f web/vue/src/website/Dockerfile -t <tag> .`（构建上下文=仓根，手册真源 docs/handbook 在容器内同步）。
+
+部署编排：publish 仓 `deploy/docker-compose.website.yml`（master 8092）+ 网关 `deploy/nginx/conf.d/20-website.conf`（www.kcloudy.com）：
 
 ```nginx
-root /path/to/website/.vitepress/dist;
 location / {
     try_files $uri $uri/ $uri.html =404;
 }
