@@ -1,0 +1,27 @@
+{
+  "name": "kcloudy-website",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.7.0",
+  "scripts": {
+    "sync": "node scripts/sync-handbook.mjs",
+    "predev": "node scripts/sync-handbook.mjs",
+    "dev": "vitepress dev --port 5199",
+    "prebuild": "node scripts/sync-handbook.mjs",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "motion-v": "^1.10.2",
+    "ogl": "^1.0.11",
+    "vue": "^3.5.17"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.11",
+    "mermaid": "^11.6.0",
+    "tailwindcss": "^4.1.11",
+    "vitepress": "^1.6.3",
+    "vitepress-plugin-mermaid": "^2.0.17"
+  }
+}

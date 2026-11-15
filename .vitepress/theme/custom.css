@@ -1,0 +1,75 @@
+/* 网站品牌变量 + Tailwind 分层接入（避开 preflight，保护 VitePress 默认文档主题） */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+:root {
+  /* 鑫亚品牌：天蓝 + 浅紫 */
+  --xy-sky: #38bdf8;
+  --xy-violet: #c9b6fb;
+  --xy-ink: #23272e;
+  --xy-muted: #5b6472;
+  --xy-border: #dfe3ea;
+  --xy-surface: #ffffff;
+  --xy-hero-1: #131a3d;
+  --xy-hero-2: #2b2461;
+  --xy-brand-gradient: linear-gradient(120deg, var(--xy-sky), var(--xy-violet));
+  --xy-hero-gradient: linear-gradient(
+    165deg,
+    var(--xy-hero-1) 0%,
+    var(--xy-hero-2) 52%,
+    rgba(43, 36, 97, 0) 100%
+  );
+
+  /* VitePress 文档区品牌色 → 天蓝 */
+  --vp-c-brand-1: #0284c7;
+  --vp-c-brand-2: #0ea5e9;
+  --vp-c-brand-3: #38bdf8;
+  --vp-c-brand-soft: rgba(56, 189, 248, 0.14);
+}
+
+html {
+  font-family:
+    "PingFang SC",
+    "Microsoft YaHei",
+    "Noto Sans SC",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+/* 营销区排版基调（仅挂在 MarketingLayout 根上，不进文档区） */
+.xy-marketing {
+  background: var(--xy-surface);
+  color: var(--xy-ink);
+  font-family:
+    "PingFang SC",
+    "Microsoft YaHei",
+    "Noto Sans SC",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+.xy-display {
+  font-weight: 620;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.xy-section-title {
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+/* 动效降级：系统开启「减少动态效果」时隐藏背景动效画布，仅保留静态渐变 */
+@media (prefers-reduced-motion: reduce) {
+  .xy-hero-bg__canvas {
+    display: none;
+  }
+}

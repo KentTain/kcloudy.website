@@ -1,0 +1,8 @@
+# 独立 pnpm 工作区根：website 与主工程（web/vue）依赖互不影响
+packages:
+  - .
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+  vue-demi: true

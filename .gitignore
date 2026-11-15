@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.vitepress/cache/
+# 手册区与截图资产均为 docs/handbook 的同步产物（真源见 docs/handbook/AGENTS.md）
+handbook/
+public/handbook/
