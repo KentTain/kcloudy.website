@@ -1,33 +1,19 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { ref } from 'vue';
 
-const scrolled = ref(false);
 const menuOpen = ref(false);
-
-function onScroll() {
-  scrolled.value = window.scrollY > 24;
-}
-
-onMounted(() => {
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-});
-
-onBeforeUnmount(() => {
-  window.removeEventListener('scroll', onScroll);
-});
 
 const navLinks = [
   { text: '产品能力', href: '/#capabilities' },
   { text: '应用场景', href: '/#scenes' },
-  { text: '使用手册', href: '/handbook/' },
+  // { text: '使用手册', href: '/handbook/' },
   { text: '关于我们', href: '/about/' },
 ];
 </script>
 
 <template>
   <div class="xy-marketing xy-marketing-root">
-    <header class="xy-header" :class="{ 'xy-header--solid': scrolled || menuOpen }">
+    <header class="xy-header">
       <div class="xy-header__inner">
         <a class="xy-brand" href="/">
           <img src="/logo.png" alt="鑫亚咨询" class="xy-brand__logo" />
@@ -95,11 +81,7 @@ const navLinks = [
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 40;
-  transition: background-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.xy-header--solid {
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
   box-shadow: inset 0 -1px 0 var(--xy-border);
 }
@@ -108,7 +90,7 @@ const navLinks = [
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
-  height: 64px;
+  height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -123,13 +105,13 @@ const navLinks = [
 }
 
 .xy-brand__logo {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
 }
 
 .xy-brand__name {
-  font-size: 17px;
-  font-weight: 650;
+  font-size: 21px;
+  font-weight: 700;
   color: var(--xy-ink);
   letter-spacing: -0.01em;
 }
@@ -137,13 +119,14 @@ const navLinks = [
 .xy-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .xy-nav__link {
-  padding: 6px 12px;
+  padding: 8px 14px;
   border-radius: 8px;
-  font-size: 15px;
+  font-size: 17px;
+  font-weight: 550;
   color: var(--xy-ink);
   text-decoration: none;
   transition: background-color 0.15s ease;
@@ -157,7 +140,7 @@ const navLinks = [
   display: inline-flex;
   align-items: center;
   border-radius: 8px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   text-decoration: none;
   transition: filter 0.15s ease, background-color 0.15s ease;
@@ -165,7 +148,7 @@ const navLinks = [
 
 .xy-cta--nav {
   margin-left: 8px;
-  padding: 8px 16px;
+  padding: 10px 18px;
   background: var(--xy-brand-gradient);
   color: #fff;
 }
@@ -276,7 +259,7 @@ const navLinks = [
   .xy-nav {
     display: none;
     position: absolute;
-    top: 64px;
+    top: 72px;
     left: 0;
     right: 0;
     flex-direction: column;
@@ -293,7 +276,7 @@ const navLinks = [
 
   .xy-nav__link {
     padding: 12px 8px;
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .xy-cta--nav {
