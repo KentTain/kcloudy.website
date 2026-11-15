@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { useData } from 'vitepress';
+import GooeyNav from './components/vuebits/GooeyNav.vue';
+
+const { page } = useData();
 
 const scrolled = ref(false);
 const menuOpen = ref(false);
@@ -17,12 +21,13 @@ onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll);
 });
 
-const navLinks = [
-  { text: '产品能力', href: '/#capabilities' },
-  { text: '应用场景', href: '/#scenes' },
-  // { text: '使用手册', href: '/handbook/' },
-  { text: '关于我们', href: '/about/' },
+const gooItems = [
+  { label: '产品能力', href: '/#capabilities' },
+  { label: '应用场景', href: '/#scenes' },
+  { label: '关于我们', href: '/about/' },
 ];
+
+const gooInitialIndex = computed(() => (page.value.relativePath === 'about.md' ? 2 : -1));
 </script>
 
 <template>
@@ -34,9 +39,9 @@ const navLinks = [
           <span class="xy-brand__name">鑫亚咨询</span>
         </a>
         <nav class="xy-nav" :class="{ 'xy-nav--open': menuOpen }">
-          <a v-for="link in navLinks" :key="link.href" :href="link.href" class="xy-nav__link" @click="menuOpen = false">
-            {{ link.text }}
-          </a>
+          <div class="xy-goo">
+            <GooeyNav :items="gooItems" :initial-active-index="gooInitialIndex" />
+          </div>
           <a href="/handbook/" class="xy-cta xy-cta--nav" @click="menuOpen = false">进入使用手册</a>
         </nav>
         <button
@@ -98,19 +103,13 @@ const navLinks = [
   transition: background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* 顶部态：透明底 + 白字，压在营销页深色 hero 上 */
-.xy-header .xy-brand__name,
-.xy-header .xy-nav__link,
-.xy-header .xy-menu-btn span {
+/* 顶部态：透明底 + 白字，压在营销页深色 hero 上（导航项颜色在 custom.css，GooeyNav DOM 不受 scoped 作用） */
+.xy-header .xy-brand__name {
   color: #fff;
 }
 
 .xy-header .xy-menu-btn span {
   background: #fff;
-}
-
-.xy-header .xy-nav__link:hover {
-  background: rgba(255, 255, 255, 0.14);
 }
 
 /* 滚动/开菜单后：白底深字 */
@@ -120,17 +119,12 @@ const navLinks = [
   box-shadow: inset 0 -1px 0 var(--xy-border);
 }
 
-.xy-header--solid .xy-brand__name,
-.xy-header--solid .xy-nav__link {
+.xy-header--solid .xy-brand__name {
   color: var(--xy-ink);
 }
 
 .xy-header--solid .xy-menu-btn span {
   background: var(--xy-ink);
-}
-
-.xy-header--solid .xy-nav__link:hover {
-  background: rgba(35, 39, 46, 0.06);
 }
 
 .xy-header__inner {
@@ -166,15 +160,6 @@ const navLinks = [
   display: flex;
   align-items: center;
   gap: 10px;
-}
-
-.xy-nav__link {
-  padding: 8px 14px;
-  border-radius: 8px;
-  font-size: 17px;
-  font-weight: 550;
-  text-decoration: none;
-  transition: background-color 0.15s ease, color 0.25s ease;
 }
 
 .xy-cta {
@@ -312,11 +297,6 @@ const navLinks = [
 
   .xy-nav--open {
     display: flex;
-  }
-
-  .xy-nav__link {
-    padding: 12px 8px;
-    font-size: 17px;
   }
 
   .xy-cta--nav {
