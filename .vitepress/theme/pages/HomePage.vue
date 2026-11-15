@@ -3,9 +3,9 @@ import AnimatedContent from '../components/vuebits/AnimatedContent.vue';
 import BlurText from '../components/vuebits/BlurText.vue';
 import CountUp from '../components/vuebits/CountUp.vue';
 import DecryptedText from '../components/vuebits/DecryptedText.vue';
+import FlipCard from '../components/vuebits/FlipCard.vue';
 import GlareHover from '../components/vuebits/GlareHover.vue';
 import GradientText from '../components/vuebits/GradientText.vue';
-import SpotlightCard from '../components/vuebits/SpotlightCard.vue';
 import HeroBackground from '../components/HeroBackground.vue';
 
 const stats = [
@@ -148,13 +148,24 @@ const scenes = [
             :initial-opacity="0"
             class="xy-cap-cell"
           >
-            <SpotlightCard class-name="xy-card" spotlight-color="rgba(56, 189, 248, 0.14)">
-              <img :src="cap.img" :alt="cap.title" class="xy-card__img" loading="lazy" />
-              <div class="xy-card__body">
-                <h3 class="xy-card__title">{{ cap.title }}</h3>
-                <p class="xy-card__desc">{{ cap.desc }}</p>
-              </div>
-            </SpotlightCard>
+            <FlipCard>
+              <template #front>
+                <article class="xy-card">
+                  <img :src="cap.img" :alt="cap.title" class="xy-card__img" loading="lazy" />
+                  <div class="xy-card__body">
+                    <h3 class="xy-card__title">{{ cap.title }}</h3>
+                    <p class="xy-card__desc">{{ cap.desc }}</p>
+                  </div>
+                </article>
+              </template>
+              <template #back>
+                <div class="xy-cap-back">
+                  <p class="xy-cap-back__eyebrow">{{ cap.title }}</p>
+                  <p class="xy-cap-back__desc">{{ cap.desc }}</p>
+                  <a href="/handbook/" class="xy-cap-back__link">查看使用手册 →</a>
+                </div>
+              </template>
+            </FlipCard>
           </AnimatedContent>
         </div>
       </div>
@@ -364,6 +375,46 @@ const scenes = [
 
 .xy-cap-cell {
   display: block;
+}
+
+/* FlipCard 背面：深蓝紫渐变底 + 摘要 + 手册入口 */
+.xy-cap-back {
+  height: 100%;
+  background: var(--xy-hero-gradient);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+
+.xy-cap-back__eyebrow {
+  margin: 0 0 12px;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.xy-cap-back__desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.xy-cap-back__link {
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #7dd3fc;
+  text-decoration: none;
+}
+
+.xy-cap-back__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* 场景 */
