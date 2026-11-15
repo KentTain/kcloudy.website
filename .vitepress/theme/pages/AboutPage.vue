@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AnimatedContent from '../components/vuebits/AnimatedContent.vue';
+import HeroBackground from '../components/HeroBackground.vue';
 
 const businessPills = ['信息技术咨询', '软件开发', 'AI 智能体应用'];
 
@@ -31,6 +32,7 @@ const contacts = [
 <template>
   <div>
     <section class="xy-about-hero">
+      <HeroBackground />
       <div class="xy-container xy-about-hero__inner">
         <p class="xy-eyebrow xy-eyebrow--light">About Us</p>
         <h1 class="xy-about-title">鑫亚（深圳）企业管理咨询有限公司</h1>

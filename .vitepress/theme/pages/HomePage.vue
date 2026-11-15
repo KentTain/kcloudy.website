@@ -106,7 +106,7 @@ const scenes = [
         </p>
         <div class="xy-hero__cta">
           <a href="/handbook/" class="xy-cta xy-cta--primary">进入使用手册</a>
-          <a href="/about/" class="xy-cta xy-cta--ghost">了解鑫亚</a>
+          <a href="/about" class="xy-cta xy-cta--ghost">了解鑫亚</a>
         </div>
       </div>
     </section>

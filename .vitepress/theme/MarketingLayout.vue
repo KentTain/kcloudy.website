@@ -24,7 +24,7 @@ onBeforeUnmount(() => {
 const gooItems = [
   { label: '产品能力', href: '/#capabilities' },
   { label: '应用场景', href: '/#scenes' },
-  { label: '关于我们', href: '/about/' },
+  { label: '关于我们', href: '/about' },
 ];
 
 const gooInitialIndex = computed(() => (page.value.relativePath === 'about.md' ? 2 : -1));
