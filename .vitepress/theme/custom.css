@@ -67,6 +67,86 @@ html {
   letter-spacing: -0.015em;
 }
 
+/* 官网区共享版式原语（首页/关于页等营销页通用，勿放进页面 scoped 样式） */
+.xy-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.xy-section {
+  padding: 88px 0;
+}
+
+.xy-section--tinted {
+  background: #f7f9fc;
+}
+
+.xy-eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--xy-sky);
+  margin-bottom: 12px;
+}
+
+.xy-eyebrow--light {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.xy-section-title--lg {
+  font-size: clamp(28px, 4vw, 44px);
+  margin: 0 0 16px;
+}
+
+.xy-section-desc {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--xy-muted);
+  margin: 0 0 44px;
+  max-width: 720px;
+}
+
+.xy-card {
+  height: 100%;
+  background: var(--xy-surface);
+  border: 1px solid var(--xy-border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.xy-card:hover {
+  border-color: var(--xy-sky);
+}
+
+.xy-card__img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  border-bottom: 1px solid var(--xy-border);
+}
+
+.xy-card__body {
+  padding: 18px 20px 22px;
+}
+
+.xy-card__title {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.xy-card__desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--xy-muted);
+}
+
 /* 动效降级：系统开启「减少动态效果」时隐藏背景动效画布，仅保留静态渐变 */
 @media (prefers-reduced-motion: reduce) {
   .xy-hero-bg__canvas {

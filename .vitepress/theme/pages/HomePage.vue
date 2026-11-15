@@ -85,14 +85,16 @@ const scenes = [
     <section class="xy-hero">
       <HeroBackground />
       <div class="xy-hero__content">
-        <img src="/logo.png" alt="鑫亚咨询" class="xy-hero__logo" />
-        <BlurText
-          class="xy-hero__title"
-          text="企业级 AI 助手平台"
-          :delay="120"
-          animate-by="letters"
-          :threshold="0.1"
-        />
+        <div class="xy-hero__headline">
+          <img src="/logo.png" alt="鑫亚咨询" class="xy-hero__logo" />
+          <BlurText
+            class="xy-hero__title"
+            text="企业级 AI 助手平台"
+            :delay="120"
+            animate-by="letters"
+            :threshold="0.1"
+          />
+        </div>
         <p class="xy-hero__slogan">
           <DecryptedText
             text="对话 · 知识 · 治理 · 流程 —— 让每个团队拥有自己的 AI 中台"
@@ -225,19 +227,37 @@ const scenes = [
   width: 100%;
 }
 
+.xy-hero__headline {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
 .xy-hero__logo {
-  width: 56px;
-  height: 56px;
-  margin-bottom: 24px;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
 }
 
 .xy-hero__title {
-  margin: 0 0 20px;
+  margin: 0;
   font-size: clamp(36px, 6vw, 64px);
   font-weight: 650;
   line-height: 1.08;
   letter-spacing: -0.02em;
   color: rgba(255, 255, 255, 0.95);
+}
+
+@media (max-width: 600px) {
+  .xy-hero__headline {
+    gap: 14px;
+  }
+
+  .xy-hero__logo {
+    width: 52px;
+    height: 52px;
+  }
 }
 
 .xy-hero__slogan {
@@ -325,41 +345,10 @@ const scenes = [
   color: var(--xy-muted);
 }
 
-/* 区块 */
-.xy-section {
-  padding: 88px 0;
-}
-
-.xy-section--tinted {
-  background: #f7f9fc;
-}
-
-.xy-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-.xy-eyebrow {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--xy-sky);
-  margin-bottom: 12px;
-}
-
+/* 区块（.xy-section/.xy-container/.xy-eyebrow 等共享原语在 custom.css 全局） */
 .xy-section-title--lg {
   font-size: clamp(28px, 4vw, 44px);
   margin: 0 0 16px;
-}
-
-.xy-section-desc {
-  font-size: 17px;
-  line-height: 1.7;
-  color: var(--xy-muted);
-  margin: 0 0 44px;
-  max-width: 720px;
 }
 
 /* 能力卡片 */
@@ -371,45 +360,6 @@ const scenes = [
 
 .xy-cap-cell {
   display: block;
-}
-
-.xy-card {
-  height: 100%;
-  background: var(--xy-surface);
-  border: 1px solid var(--xy-border);
-  border-radius: 16px;
-  overflow: hidden;
-  transition: border-color 0.2s ease;
-}
-
-.xy-card:hover {
-  border-color: var(--xy-sky);
-}
-
-.xy-card__img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top;
-  display: block;
-  border-bottom: 1px solid var(--xy-border);
-}
-
-.xy-card__body {
-  padding: 18px 20px 22px;
-}
-
-.xy-card__title {
-  margin: 0 0 8px;
-  font-size: 19px;
-  font-weight: 600;
-}
-
-.xy-card__desc {
-  margin: 0;
-  font-size: 14.5px;
-  line-height: 1.65;
-  color: var(--xy-muted);
 }
 
 /* 场景 */
