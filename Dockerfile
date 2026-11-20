@@ -57,6 +57,14 @@ server {
     # cleanUrls：/handbook/quickstart/02 → 02.html；目录 → index.html
     location / {
         try_files $uri $uri/ $uri.html =404;
+        # HTML 必须协商缓存：无 Cache-Control 时浏览器启发式缓存旧 HTML，
+        # 部署换版后引用已不存在的旧 chunk → 404/动态模块加载失败
+        add_header Cache-Control "no-cache";
+    }
+
+    # 带 hash 的构建资产（Vite 产物）：内容不变可永久缓存
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
     }
 
     gzip on;
