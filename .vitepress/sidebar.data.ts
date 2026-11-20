@@ -437,6 +437,10 @@ export const handbookSidebar: SidebarItem[] = [
       {
         "text": "浏览器抓取智能体",
         "link": "/handbook/scene/04"
+      },
+      {
+        "text": "HR 智能问数",
+        "link": "/handbook/scene/05"
       }
     ]
   },
