@@ -23,6 +23,7 @@ export default withMermaid(
       ['meta', { property: 'og:url', content: 'https://www.kcloudy.com/' }],
     ],
     themeConfig: {
+      logo: '/logo.png',
       nav: [
         { text: '首页', link: '/' },
         { text: '产品能力', link: '/#capabilities' },
