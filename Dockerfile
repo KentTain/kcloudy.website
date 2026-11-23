@@ -1,7 +1,7 @@
 # 企业产品网站镜像（VitePress 静态站，nginx 托管）
 # 构建上下文=仓根（需 docs/handbook 真源与 website 工程；.dockerignore 已放行
 # docs/handbook 与 web/vue/**，其余域剪除）。用法：
-#   docker build -f web/vue/src/website/Dockerfile -t ai-platform-website:<tag> .
+#   docker build -f web/vue/src/website/Dockerfile -t ai-frontend-website:<tag> .
 #
 # 说明：
 #   - 手册内容同步在容器内构建期执行：COPY docs/handbook → /app/_handbook_src，
