@@ -9,7 +9,7 @@ const description =
 export default withMermaid(
   defineConfig({
     lang: 'zh-CN',
-    title: '鑫亚咨询 · 企业 AI 助手平台',
+    title: '鑫亚咨询 · AI 助手平台',
     description,
     cleanUrls: true,
     appearance: false,
@@ -17,7 +17,7 @@ export default withMermaid(
     head: [
       ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
       ['meta', { name: 'keywords', content: '企业AI平台,AI对话,知识库,本体治理,元数据,流程审批,鑫亚咨询' }],
-      ['meta', { property: 'og:title', content: '鑫亚咨询 · 企业 AI 助手平台' }],
+      ['meta', { property: 'og:title', content: '鑫亚咨询 · AI 助手平台' }],
       ['meta', { property: 'og:description', content: description }],
       ['meta', { property: 'og:type', content: 'website' }],
       ['meta', { property: 'og:url', content: 'https://www.kcloudy.com/' }],
