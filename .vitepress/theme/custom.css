@@ -217,6 +217,32 @@ html {
   }
 }
 
+/* 宽屏（≥1440px）取消 VitePress 默认的「标题/侧栏向居中内容块对齐」行为：
+   默认规则把 logo+标题与侧栏推到 (视口宽-1376)/2 处，窗口越宽左侧空白越大，
+   此处恢复为 960~1440 视口的贴左布局。> 限定容器直接子级，避免误命中
+   VPNavBarTitle 内部的 a.title；!important 压过组件 scoped 样式的属性选择器
+   特异性（.xxx[data-v-xxx] 比普通类选择器高一级） */
+@media (min-width: 1440px) {
+  div.VPNavBar.has-sidebar .container > .title {
+    padding: 0 32px !important;
+    width: var(--vp-sidebar-width) !important;
+  }
+
+  div.VPNavBar.has-sidebar .container > .content {
+    padding-right: 32px !important;
+    padding-left: var(--vp-sidebar-width) !important;
+  }
+
+  div.VPNavBar.has-sidebar > .divider {
+    padding-left: var(--vp-sidebar-width) !important;
+  }
+
+  aside.VPSidebar {
+    padding-left: 32px !important;
+    width: var(--vp-sidebar-width) !important;
+  }
+}
+
 /* 动效降级：系统开启「减少动态效果」时隐藏背景动效画布，仅保留静态渐变 */
 @media (prefers-reduced-motion: reduce) {
   .xy-hero-bg__canvas {
