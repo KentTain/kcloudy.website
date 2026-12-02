@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useData } from 'vitepress';
 import GooeyNav from './components/vuebits/GooeyNav.vue';
+import { modules } from './data/modules';
 
 const { page } = useData();
 
@@ -19,9 +20,11 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll);
+  detachDropHooks();
 });
 
 const gooItems = [
+  { label: '首页', href: '/' },
   { label: '产品能力', href: '/modules' },
   { label: '应用场景', href: '/solutions' },
   { label: '关于我们', href: '/about' },
@@ -29,11 +32,81 @@ const gooItems = [
 
 const gooInitialIndex = computed(() => {
   const path = page.value.relativePath;
-  if (path === 'modules.md' || path.startsWith('modules/')) return 0;
-  if (path === 'solutions.md') return 1;
-  if (path === 'about.md') return 2;
+  if (path === 'index.md') return 0;
+  if (path === 'modules.md' || path.startsWith('modules/')) return 1;
+  if (path === 'solutions.md') return 2;
+  if (path === 'about.md') return 3;
   return -1;
 });
+
+/* 产品能力下拉：面板挂在 header 下，JS 量 goo 第二颗药丸锚定；hover 桥接不动 GooeyNav 内部 */
+const modulesOpen = ref(false);
+const dropLeft = ref(0);
+let closeTimer: ReturnType<typeof setTimeout> | null = null;
+let navUl: HTMLElement | null = null;
+
+function anchorDrop() {
+  const li = navUl?.children[1] as HTMLElement | undefined;
+  if (!li) return;
+  const rect = li.getBoundingClientRect();
+  dropLeft.value = Math.max(16, rect.left + rect.width / 2 - 280);
+}
+
+function openDrop() {
+  if (closeTimer) {
+    clearTimeout(closeTimer);
+    closeTimer = null;
+  }
+  anchorDrop();
+  modulesOpen.value = true;
+}
+
+function scheduleClose() {
+  if (closeTimer) clearTimeout(closeTimer);
+  closeTimer = setTimeout(() => (modulesOpen.value = false), 160);
+}
+
+function onDocClick(e: MouseEvent) {
+  const t = e.target as HTMLElement;
+  if (!t.closest('.xy-goo') && !t.closest('.xy-moddrop')) modulesOpen.value = false;
+}
+
+function onResize() {
+  modulesOpen.value = false;
+}
+
+function detachDropHooks() {
+  const target = navUl?.children[1] as HTMLElement | undefined;
+  target?.removeEventListener('mouseenter', openDrop);
+  target?.removeEventListener('mouseleave', scheduleClose);
+  document.removeEventListener('click', onDocClick);
+  window.removeEventListener('resize', onResize);
+  navUl = null;
+}
+
+function attachDropHooks() {
+  navUl = document.querySelector('.xy-goo ul');
+  if (!navUl) return;
+  const target = navUl.children[1] as HTMLElement | undefined;
+  target?.addEventListener('mouseenter', openDrop);
+  target?.addEventListener('mouseleave', scheduleClose);
+  document.addEventListener('click', onDocClick);
+  window.addEventListener('resize', onResize);
+}
+
+/* GooeyNav 带 key 随路由重挂载，监听须等新 DOM 就绪后重挂 */
+watch(
+  () => page.value.relativePath,
+  () => {
+    modulesOpen.value = false;
+    menuOpen.value = false;
+    nextTick(attachDropHooks);
+  },
+);
+
+onBeforeUnmount(detachDropHooks);
+
+onMounted(attachDropHooks);
 </script>
 
 <template>
@@ -60,6 +133,30 @@ const gooInitialIndex = computed(() => {
           <span /><span /><span />
         </button>
       </div>
+
+      <!-- 产品能力下拉面板（桌面 hover；移动端不渲染保持扁平菜单） -->
+      <Transition name="moddrop">
+        <div
+          v-if="modulesOpen"
+          class="xy-moddrop"
+          :style="{ left: `${dropLeft}px` }"
+          @mouseenter="openDrop"
+          @mouseleave="scheduleClose"
+        >
+          <div class="xy-moddrop__grid">
+            <a
+              v-for="mod in modules"
+              :key="mod.slug"
+              :href="`/modules/${mod.slug}`"
+              class="xy-moddrop__item"
+            >
+              <img :src="mod.img" :alt="mod.title" loading="lazy" />
+              <span>{{ mod.title }}</span>
+            </a>
+          </div>
+          <a href="/modules" class="xy-moddrop__all">进入模块总览 →</a>
+        </div>
+      </Transition>
     </header>
 
     <main class="xy-main">
@@ -204,6 +301,94 @@ const gooInitialIndex = computed(() => {
   width: 20px;
   height: 2px;
   border-radius: 2px;
+}
+
+/* 产品能力下拉面板 */
+.xy-moddrop {
+  position: absolute;
+  top: 100%;
+  width: 560px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--xy-border);
+  border-radius: 16px;
+  box-shadow: 0 24px 48px rgba(19, 26, 61, 0.16);
+  z-index: 45;
+  transform-origin: top center;
+}
+
+.xy-moddrop__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.xy-moddrop__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--xy-ink);
+  font-size: 14px;
+  font-weight: 550;
+  transition: background-color 0.15s ease;
+}
+
+.xy-moddrop__item:hover {
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.xy-moddrop__item img {
+  width: 56px;
+  height: 36px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 6px;
+  border: 1px solid var(--xy-border);
+  flex-shrink: 0;
+}
+
+.xy-moddrop__all {
+  display: block;
+  margin-top: 10px;
+  padding: 10px 12px 4px;
+  border-top: 1px solid var(--xy-border);
+  color: #0284c7;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.xy-moddrop__all:hover {
+  color: var(--xy-sky);
+}
+
+/* 下拉动画：快速滑入 + 轻缩放 */
+.moddrop-enter-active {
+  transition:
+    opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.moddrop-leave-active {
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.moddrop-enter-from,
+.moddrop-leave-to {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.98);
+}
+
+@media (max-width: 768px) {
+  .xy-moddrop {
+    display: none;
+  }
 }
 
 .xy-main {
