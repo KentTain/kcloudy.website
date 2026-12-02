@@ -22,12 +22,18 @@ onBeforeUnmount(() => {
 });
 
 const gooItems = [
-  { label: '产品能力', href: '/#capabilities' },
-  { label: '应用场景', href: '/#scenes' },
+  { label: '产品能力', href: '/modules' },
+  { label: '应用场景', href: '/solutions' },
   { label: '关于我们', href: '/about' },
 ];
 
-const gooInitialIndex = computed(() => (page.value.relativePath === 'about.md' ? 2 : -1));
+const gooInitialIndex = computed(() => {
+  const path = page.value.relativePath;
+  if (path === 'modules.md' || path.startsWith('modules/')) return 0;
+  if (path === 'solutions.md') return 1;
+  if (path === 'about.md') return 2;
+  return -1;
+});
 </script>
 
 <template>
@@ -40,7 +46,8 @@ const gooInitialIndex = computed(() => (page.value.relativePath === 'about.md' ?
         </a>
         <nav class="xy-nav" :class="{ 'xy-nav--open': menuOpen }">
           <div class="xy-goo">
-            <GooeyNav :items="gooItems" :initial-active-index="gooInitialIndex" />
+            <!-- key=索引：GooeyNav 的 activeIndex 只在挂载时初始化，SPA 切页需重挂载刷新激活药丸 -->
+            <GooeyNav :items="gooItems" :initial-active-index="gooInitialIndex" :key="gooInitialIndex" />
           </div>
           <a href="/handbook/" class="xy-cta xy-cta--nav" @click="menuOpen = false">进入使用手册</a>
         </nav>
@@ -68,9 +75,8 @@ const gooInitialIndex = computed(() => (page.value.relativePath === 'about.md' ?
         </div>
         <div class="xy-footer__col">
           <p class="xy-footer__title">产品</p>
-          <a href="/#capabilities" class="xy-footer__link">产品能力</a>
-          <a href="/modules" class="xy-footer__link">模块总览</a>
-          <a href="/#scenes" class="xy-footer__link">应用场景</a>
+          <a href="/modules" class="xy-footer__link">产品能力</a>
+          <a href="/solutions" class="xy-footer__link">应用场景</a>
           <a href="/handbook/" class="xy-footer__link">使用手册</a>
         </div>
         <div class="xy-footer__col">
