@@ -3,6 +3,8 @@ import AnimatedContent from '../components/vuebits/AnimatedContent.vue';
 import BlurText from '../components/vuebits/BlurText.vue';
 import CountUp from '../components/vuebits/CountUp.vue';
 import DecryptedText from '../components/vuebits/DecryptedText.vue';
+import FlipCard from '../components/vuebits/FlipCard.vue';
+import GlareHover from '../components/vuebits/GlareHover.vue';
 import GradientText from '../components/vuebits/GradientText.vue';
 import HeroBackground from '../components/HeroBackground.vue';
 import { modules, moduleHref } from '../data/modules';
@@ -91,16 +93,27 @@ const sceneChips = [
         <p class="xy-section-desc">九大模块覆盖企业 AI 落地全链路，功能之间天然贯通，不再是孤岛工具的拼装。</p>
         <div class="xy-bento">
           <AnimatedContent :distance="40" :duration="0.7" :initial-opacity="0" class="xy-bento__main">
-            <a :href="moduleHref(flagship)" class="xy-card xy-btile xy-btile--main">
-              <div class="xy-btile__imgwrap">
-                <img :src="flagship.img" :alt="flagship.title" loading="lazy" />
-              </div>
-              <div class="xy-btile__body">
-                <h3 class="xy-btile__title">{{ flagship.title }}</h3>
-                <p class="xy-btile__desc">{{ flagship.desc }}</p>
-                <span class="xy-btile__link">了解详情 →</span>
-              </div>
-            </a>
+            <FlipCard>
+              <template #front>
+                <a :href="moduleHref(flagship)" class="xy-card xy-btile xy-btile--main">
+                  <div class="xy-btile__imgwrap">
+                    <img :src="flagship.img" :alt="flagship.title" loading="lazy" />
+                  </div>
+                  <div class="xy-btile__body">
+                    <h3 class="xy-btile__title">{{ flagship.title }}</h3>
+                    <p class="xy-btile__desc">{{ flagship.desc }}</p>
+                    <span class="xy-btile__link">了解详情 →</span>
+                  </div>
+                </a>
+              </template>
+              <template #back>
+                <div class="xy-btile-back xy-btile-back--main">
+                  <p class="xy-btile-back__title">{{ flagship.title }}</p>
+                  <p class="xy-btile-back__desc">{{ flagship.desc }}</p>
+                  <span class="xy-btile-back__link">了解详情 →</span>
+                </div>
+              </template>
+            </FlipCard>
           </AnimatedContent>
           <AnimatedContent
             v-for="mod in restModules"
@@ -109,15 +122,26 @@ const sceneChips = [
             :duration="0.7"
             :initial-opacity="0"
           >
-            <a :href="moduleHref(mod)" class="xy-card xy-btile">
-              <div class="xy-btile__imgwrap">
-                <img :src="mod.img" :alt="mod.title" loading="lazy" />
-              </div>
-              <div class="xy-btile__body">
-                <h3 class="xy-btile__title">{{ mod.title }}</h3>
-                <p class="xy-btile__desc">{{ mod.desc }}</p>
-              </div>
-            </a>
+            <FlipCard>
+              <template #front>
+                <a :href="moduleHref(mod)" class="xy-card xy-btile">
+                  <div class="xy-btile__imgwrap">
+                    <img :src="mod.img" :alt="mod.title" loading="lazy" />
+                  </div>
+                  <div class="xy-btile__body">
+                    <h3 class="xy-btile__title">{{ mod.title }}</h3>
+                    <p class="xy-btile__desc">{{ mod.desc }}</p>
+                  </div>
+                </a>
+              </template>
+              <template #back>
+                <div class="xy-btile-back">
+                  <p class="xy-btile-back__title">{{ mod.title }}</p>
+                  <p class="xy-btile-back__desc">{{ mod.desc }}</p>
+                  <span class="xy-btile-back__link">了解详情 →</span>
+                </div>
+              </template>
+            </FlipCard>
           </AnimatedContent>
         </div>
         <div class="xy-cap-more">
@@ -138,7 +162,19 @@ const sceneChips = [
             <p class="xy-scene__desc">{{ mainScene.desc }}</p>
             <a :href="mainScene.href" class="xy-scene__link">查看场景剧本 →</a>
           </div>
-          <img :src="mainScene.img" :alt="mainScene.title" class="xy-scene__img" loading="lazy" />
+          <GlareHover
+            class-name="xy-scene-glare"
+            width="100%"
+            height="auto"
+            background="transparent"
+            border-radius="16px"
+            border-color="var(--xy-border)"
+            :glare-size="320"
+            :glare-opacity="0.4"
+            :transition-duration="800"
+          >
+            <img :src="mainScene.img" :alt="mainScene.title" class="xy-scene__img xy-scene__img--flat" loading="lazy" />
+          </GlareHover>
         </AnimatedContent>
         <div class="xy-scene-chips">
           <a v-for="chip in sceneChips" :key="chip.no" :href="chip.href" class="xy-scene-chip">
@@ -165,24 +201,7 @@ const sceneChips = [
 </template>
 
 <style scoped>
-/* Hero */
-.xy-hero {
-  position: relative;
-  min-height: 560px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background: var(--xy-hero-gradient);
-}
-
-.xy-hero__content {
-  position: relative;
-  z-index: 1;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 140px 24px 120px;
-  width: 100%;
-}
+/* Hero 基础原语（.xy-hero/.xy-hero__content/__title/__slogan/__cta）在 custom.css 全局 */
 
 .xy-hero__headline {
   display: flex;
@@ -197,15 +216,6 @@ const sceneChips = [
   flex-shrink: 0;
 }
 
-.xy-hero__title {
-  margin: 0;
-  font-size: clamp(36px, 6vw, 64px);
-  font-weight: 650;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  color: rgba(255, 255, 255, 0.95);
-}
-
 @media (max-width: 600px) {
   .xy-hero__headline {
     gap: 14px;
@@ -215,19 +225,6 @@ const sceneChips = [
     width: 52px;
     height: 52px;
   }
-}
-
-.xy-hero__slogan {
-  margin: 0 0 36px;
-  font-size: clamp(16px, 2.2vw, 20px);
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.xy-hero__cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
 }
 
 /* 数据条 */
@@ -306,11 +303,52 @@ const sceneChips = [
   object-fit: cover;
   object-position: top;
   display: block;
-  transition: transform 0.3s ease;
 }
 
-.xy-btile:hover .xy-btile__imgwrap img {
-  transform: scale(1.04);
+/* 翻面背面：深蓝渐变底 + 摘要 + 详情入口 */
+.xy-btile-back {
+  height: 100%;
+  background: var(--xy-hero-gradient);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+
+.xy-btile-back__title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+}
+
+.xy-btile-back__desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.xy-btile-back__link {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #7dd3fc;
+}
+
+.xy-btile-back--main {
+  padding: 24px 26px;
+}
+
+.xy-btile-back--main .xy-btile-back__title {
+  font-size: 24px;
+}
+
+.xy-btile-back--main .xy-btile-back__desc {
+  font-size: 15px;
 }
 
 .xy-btile__body {
@@ -412,6 +450,15 @@ const sceneChips = [
   display: block;
   border: 1px solid var(--xy-border);
   border-radius: 16px;
+}
+
+.xy-scene__img--flat {
+  border: none;
+  border-radius: 0;
+}
+
+.xy-scene-glare {
+  cursor: default;
 }
 
 /* 场景芯片行 */

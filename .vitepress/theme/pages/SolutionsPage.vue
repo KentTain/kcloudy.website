@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import AnimatedContent from '../components/vuebits/AnimatedContent.vue';
+import BlurText from '../components/vuebits/BlurText.vue';
+import DecryptedText from '../components/vuebits/DecryptedText.vue';
 import HeroBackground from '../components/HeroBackground.vue';
 
 const scenes = [
@@ -48,17 +50,22 @@ const scenes = [
 
 <template>
   <div>
-    <!-- Hero -->
-    <section class="xy-solhero">
+    <!-- Hero：与首页同版式同动画（BlurText 标题 + DecryptedText 文案） -->
+    <section class="xy-hero">
       <HeroBackground />
-      <div class="xy-container xy-solhero__inner">
+      <div class="xy-hero__content">
         <p class="xy-eyebrow xy-eyebrow--light">Scenarios</p>
-        <h1 class="xy-solhero__title">端到端场景</h1>
-        <p class="xy-solhero__lead">
-          五篇场景剧本把多个模块串成完整业务：每一步都有明确完成判定，
-          照着手册当天就能跑通。这就是「一体化」最直接的证明。
+        <h1 class="xy-hero__title">
+          <BlurText text="端到端场景" :delay="120" animate-by="letters" :threshold="0.1" />
+        </h1>
+        <p class="xy-hero__slogan">
+          <DecryptedText
+            text="五篇剧本把多个模块串成完整业务 —— 照着手册，当天跑通"
+            :speed="45"
+            animate-on="view"
+          />
         </p>
-        <div class="xy-cta-row">
+        <div class="xy-hero__cta">
           <a href="/modules" class="xy-cta xy-cta--primary">浏览九大模块</a>
           <a href="/handbook/scene/" class="xy-cta xy-cta--ghost">打开场景手册</a>
         </div>
@@ -106,38 +113,7 @@ const scenes = [
 </template>
 
 <style scoped>
-.xy-solhero {
-  position: relative;
-  min-height: 420px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background: var(--xy-hero-gradient);
-}
-
-.xy-solhero__inner {
-  position: relative;
-  z-index: 1;
-  padding-top: 150px;
-  padding-bottom: 96px;
-}
-
-.xy-solhero__title {
-  font-size: clamp(30px, 4.6vw, 52px);
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  color: rgba(255, 255, 255, 0.95);
-  margin: 0 0 18px;
-}
-
-.xy-solhero__lead {
-  font-size: 17px;
-  line-height: 1.75;
-  color: rgba(255, 255, 255, 0.78);
-  max-width: 720px;
-  margin: 0 0 32px;
-}
+/* Hero 基础原语在 custom.css 全局（与首页同源） */
 
 /* 场景行：图文交替 */
 .xy-scenes {
@@ -239,13 +215,6 @@ const scenes = [
 
   .xy-scene-row--flip .xy-scene__img {
     order: 2;
-  }
-}
-
-@media (max-width: 600px) {
-  .xy-solhero__inner {
-    padding-top: 130px;
-    padding-bottom: 80px;
   }
 }
 </style>

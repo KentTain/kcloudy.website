@@ -49,7 +49,7 @@ function anchorDrop() {
   const li = navUl?.children[1] as HTMLElement | undefined;
   if (!li) return;
   const rect = li.getBoundingClientRect();
-  dropLeft.value = Math.max(16, rect.left + rect.width / 2 - 280);
+  dropLeft.value = Math.max(16, rect.left + rect.width / 2 - 390);
 }
 
 function openDrop() {
@@ -150,8 +150,21 @@ onMounted(attachDropHooks);
               :href="`/modules/${mod.slug}`"
               class="xy-moddrop__item"
             >
-              <img :src="mod.img" :alt="mod.title" loading="lazy" />
-              <span>{{ mod.title }}</span>
+              <span class="xy-moddrop__icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  v-html="mod.icon"
+                />
+              </span>
+              <span class="xy-moddrop__text">
+                <span class="xy-moddrop__name">{{ mod.title }}</span>
+                <span class="xy-moddrop__desc">{{ mod.desc }}</span>
+              </span>
             </a>
           </div>
           <a href="/modules" class="xy-moddrop__all">进入模块总览 →</a>
@@ -307,7 +320,7 @@ onMounted(attachDropHooks);
 .xy-moddrop {
   position: absolute;
   top: 100%;
-  width: 560px;
+  width: 780px;
   padding: 14px;
   background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(12px);
@@ -326,14 +339,11 @@ onMounted(attachDropHooks);
 
 .xy-moddrop__item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
-  padding: 8px 10px;
+  padding: 10px;
   border-radius: 10px;
   text-decoration: none;
-  color: var(--xy-ink);
-  font-size: 14px;
-  font-weight: 550;
   transition: background-color 0.15s ease;
 }
 
@@ -341,14 +351,44 @@ onMounted(attachDropHooks);
   background: rgba(56, 189, 248, 0.12);
 }
 
-.xy-moddrop__item img {
-  width: 56px;
-  height: 36px;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 6px;
-  border: 1px solid var(--xy-border);
+.xy-moddrop__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(56, 189, 248, 0.14);
+  color: #0284c7;
   flex-shrink: 0;
+}
+
+.xy-moddrop__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.xy-moddrop__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.xy-moddrop__name {
+  font-size: 14px;
+  font-weight: 620;
+  color: var(--xy-ink);
+  line-height: 1.3;
+}
+
+.xy-moddrop__desc {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--xy-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .xy-moddrop__all {

@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import AnimatedContent from '../components/vuebits/AnimatedContent.vue';
+import BlurText from '../components/vuebits/BlurText.vue';
+import DecryptedText from '../components/vuebits/DecryptedText.vue';
+import FlipCard from '../components/vuebits/FlipCard.vue';
 import GradientText from '../components/vuebits/GradientText.vue';
 import HeroBackground from '../components/HeroBackground.vue';
 import { modules, moduleHref, moduleLinkLabel } from '../data/modules';
@@ -7,17 +10,22 @@ import { modules, moduleHref, moduleLinkLabel } from '../data/modules';
 
 <template>
   <div>
-    <!-- Hero：深蓝紫渐变 + vue-bits 背景 -->
-    <section class="xy-modhero">
+    <!-- Hero：与首页同版式同动画（BlurText 标题 + DecryptedText 文案） -->
+    <section class="xy-hero">
       <HeroBackground />
-      <div class="xy-container xy-modhero__inner">
+      <div class="xy-hero__content">
         <p class="xy-eyebrow xy-eyebrow--light">Platform</p>
-        <h1 class="xy-modhero__title">九大业务模块</h1>
-        <p class="xy-modhero__lead">
-          从对话、知识到流程与人事，九个模块共用一个底座：数据互通、权限统一、体验一致。
-          功能之间天然贯通，不再是孤岛工具的拼装。
+        <h1 class="xy-hero__title">
+          <BlurText text="九大业务模块" :delay="120" animate-by="letters" :threshold="0.1" />
+        </h1>
+        <p class="xy-hero__slogan">
+          <DecryptedText
+            text="从对话、知识到流程与人事 —— 九个模块共用一个底座，数据互通、权限统一"
+            :speed="45"
+            animate-on="view"
+          />
         </p>
-        <div class="xy-cta-row">
+        <div class="xy-hero__cta">
           <a href="/handbook/" class="xy-cta xy-cta--primary">进入使用手册</a>
           <a href="/about" class="xy-cta xy-cta--ghost">了解鑫亚</a>
         </div>
@@ -42,14 +50,24 @@ import { modules, moduleHref, moduleLinkLabel } from '../data/modules';
             :duration="0.7"
             :initial-opacity="0"
           >
-            <a :href="moduleHref(mod)" class="xy-card xy-modcard">
-              <img :src="mod.img" :alt="mod.title" class="xy-card__img" loading="lazy" />
-              <div class="xy-card__body">
-                <h3 class="xy-card__title">{{ mod.title }}</h3>
-                <p class="xy-card__desc">{{ mod.desc }}</p>
-                <span class="xy-modcard__link">{{ moduleLinkLabel(mod) }} →</span>
-              </div>
-            </a>
+            <FlipCard>
+              <template #front>
+                <a :href="moduleHref(mod)" class="xy-card xy-modcard">
+                  <img :src="mod.img" :alt="mod.title" class="xy-card__img" loading="lazy" />
+                  <div class="xy-card__body">
+                    <h3 class="xy-card__title">{{ mod.title }}</h3>
+                    <p class="xy-card__desc">{{ mod.desc }}</p>
+                  </div>
+                </a>
+              </template>
+              <template #back>
+                <div class="xy-mod-back">
+                  <p class="xy-mod-back__title">{{ mod.title }}</p>
+                  <p class="xy-mod-back__desc">{{ mod.desc }}</p>
+                  <a :href="moduleHref(mod)" class="xy-mod-back__link">{{ moduleLinkLabel(mod) }} →</a>
+                </div>
+              </template>
+            </FlipCard>
           </AnimatedContent>
         </div>
       </div>
@@ -68,39 +86,7 @@ import { modules, moduleHref, moduleLinkLabel } from '../data/modules';
 </template>
 
 <style scoped>
-.xy-modhero {
-  position: relative;
-  min-height: 420px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background: var(--xy-hero-gradient);
-}
-
-.xy-modhero__inner {
-  position: relative;
-  z-index: 1;
-  padding-top: 150px;
-  padding-bottom: 96px;
-}
-
-.xy-modhero__title {
-  font-size: clamp(30px, 4.6vw, 52px);
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  color: rgba(255, 255, 255, 0.95);
-  margin: 0 0 18px;
-}
-
-.xy-modhero__lead {
-  font-size: 17px;
-  line-height: 1.75;
-  color: rgba(255, 255, 255, 0.78);
-  max-width: 720px;
-  margin: 0 0 32px;
-}
-
+/* Hero 基础原语在 custom.css 全局（与首页同源） */
 .xy-modgrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -113,12 +99,44 @@ import { modules, moduleHref, moduleLinkLabel } from '../data/modules';
   text-decoration: none;
 }
 
-.xy-modcard__link {
+/* 翻面背面：深蓝渐变底 + 摘要 + 入口（与首页模块卡同语言） */
+.xy-mod-back {
+  height: 100%;
+  background: var(--xy-hero-gradient);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: 22px 22px;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+
+.xy-mod-back__title {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.xy-mod-back__desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.xy-mod-back__link {
   margin-top: auto;
   padding-top: 14px;
   font-size: 14px;
   font-weight: 600;
-  color: #0284c7;
+  color: #7dd3fc;
+  text-decoration: none;
+}
+
+.xy-mod-back__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .xy-ctaband {
@@ -140,11 +158,6 @@ import { modules, moduleHref, moduleLinkLabel } from '../data/modules';
 }
 
 @media (max-width: 600px) {
-  .xy-modhero__inner {
-    padding-top: 130px;
-    padding-bottom: 80px;
-  }
-
   .xy-modgrid {
     grid-template-columns: 1fr;
   }
