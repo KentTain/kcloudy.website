@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import AnimatedContent from '../../components/vuebits/AnimatedContent.vue';
-import GlareHover from '../../components/vuebits/GlareHover.vue';
 import GradientText from '../../components/vuebits/GradientText.vue';
 import HeroBackground from '../../components/HeroBackground.vue';
 import { modules, moduleHref, type ModuleInfo } from '../../data/modules';
@@ -83,19 +82,7 @@ function relatedModule(slug: string): ModuleInfo {
               <h3 class="xy-feat__title">{{ feat.title }}</h3>
               <p class="xy-feat__desc">{{ feat.desc }}</p>
             </div>
-            <GlareHover
-              class-name="xy-feat-glare"
-              width="100%"
-              height="auto"
-              background="transparent"
-              border-radius="16px"
-              border-color="var(--xy-border)"
-              :glare-size="320"
-              :glare-opacity="0.4"
-              :transition-duration="800"
-            >
-              <img :src="feat.img" :alt="feat.alt" class="xy-feat__img" loading="lazy" />
-            </GlareHover>
+            <img :src="feat.img" :alt="feat.alt" class="xy-feat__img" loading="lazy" />
           </AnimatedContent>
         </div>
       </div>
@@ -231,10 +218,12 @@ function relatedModule(slug: string): ModuleInfo {
   display: block;
   border: 1px solid var(--xy-border);
   border-radius: 16px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.xy-feat-glare {
-  cursor: default;
+.xy-feat__img:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(19, 26, 61, 0.12);
 }
 
 /* 模块联动卡 */
