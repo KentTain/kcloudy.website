@@ -105,6 +105,10 @@ export const handbookSidebar: SidebarItem[] = [
       {
         "text": "临时文件库",
         "link": "/handbook/library/08"
+      },
+      {
+        "text": "文档详情四子页",
+        "link": "/handbook/library/09"
       }
     ]
   },
