@@ -27,6 +27,36 @@ const contacts = [
   { label: '手机', value: '177 4494 9695', href: 'tel:17744949695' },
   { label: '官网', value: 'www.kcloudy.com', href: 'https://www.kcloudy.com/' },
 ];
+
+const platformPillars = [
+  {
+    title: '一体化底座',
+    desc: '九大模块共用一个底座：同库、同权限、同体验，数据天然互通，不再是孤岛工具的拼装。',
+  },
+  {
+    title: '多端覆盖',
+    desc: 'Web 工作台、桌面客户端与 HR 独立实例并存，跨域单点登录，登录一次处处可达。',
+  },
+  {
+    title: '开放集成',
+    desc: '技能 / MCP / OpenAPI 接口三类工具域，外部系统能力导入即测、发布即用。',
+  },
+  {
+    title: '可追溯治理',
+    desc: '入库审批、写操作表单确认、操作审计留痕——AI 只在你确认的边界内动手。',
+  },
+];
+
+const milestones = [
+  { date: '2026-09', title: '平台起步', desc: '首个发行版发布，对话与知识能力上线。' },
+  { date: '2026-10', title: '能力扩张', desc: '月度版本持续发布，模块矩阵逐步成型。' },
+  {
+    date: '2026-11',
+    title: '体系化',
+    desc: '九大模块齐备，104 篇操作手册成册，产品官网与文档站上线。',
+  },
+  { date: '现在', title: '持续演进', desc: '端到端场景剧本与数据治理能力持续加厚。' },
+];
 </script>
 
 <template>
@@ -65,6 +95,46 @@ const contacts = [
               <p class="xy-card__desc">{{ item.desc }}</p>
             </article>
           </AnimatedContent>
+        </div>
+      </div>
+    </section>
+
+    <section class="xy-section xy-section--tinted">
+      <div class="xy-container">
+        <p class="xy-eyebrow">Platform</p>
+        <h2 class="xy-section-title xy-section-title--lg">平台亮点</h2>
+        <p class="xy-section-desc">自研企业级 AI 助手平台的四个支点，让 AI 真正进入日常业务。</p>
+        <div class="xy-pillar-grid">
+          <AnimatedContent
+            v-for="(item, i) in platformPillars"
+            :key="item.title"
+            :distance="40"
+            :duration="0.7"
+            :initial-opacity="0"
+          >
+            <article class="xy-card xy-pillar-card">
+              <span class="xy-pillar-card__no">0{{ i + 1 }}</span>
+              <h3 class="xy-card__title">{{ item.title }}</h3>
+              <p class="xy-card__desc">{{ item.desc }}</p>
+            </article>
+          </AnimatedContent>
+        </div>
+      </div>
+    </section>
+
+    <section class="xy-section">
+      <div class="xy-container">
+        <p class="xy-eyebrow">Journey</p>
+        <h2 class="xy-section-title xy-section-title--lg">平台演进</h2>
+        <p class="xy-section-desc">从首个发行版到体系化交付，每一步都落在真实的版本与文档上。</p>
+        <div class="xy-timeline">
+          <div v-for="m in milestones" :key="m.date" class="xy-timeline__row">
+            <span class="xy-timeline__date">{{ m.date }}</span>
+            <div class="xy-timeline__body">
+              <h3 class="xy-timeline__title">{{ m.title }}</h3>
+              <p class="xy-timeline__desc">{{ m.desc }}</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -143,6 +213,71 @@ const contacts = [
   gap: 24px;
 }
 
+/* 平台亮点 */
+.xy-pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.xy-pillar-card {
+  padding: 26px 24px;
+}
+
+.xy-pillar-card__no {
+  display: inline-block;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  background: var(--xy-brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 14px;
+}
+
+/* 平台演进时间线 */
+.xy-timeline {
+  display: flex;
+  flex-direction: column;
+  max-width: 720px;
+}
+
+.xy-timeline__row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--xy-border);
+  position: relative;
+}
+
+.xy-timeline__row:last-child {
+  border-bottom: none;
+}
+
+.xy-timeline__date {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0284c7;
+  padding-top: 2px;
+}
+
+.xy-timeline__title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+}
+
+.xy-timeline__desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--xy-muted);
+}
+
 .xy-scope-card {
   padding: 28px 26px;
 }
@@ -214,9 +349,24 @@ const contacts = [
     grid-template-columns: 1fr;
   }
 
+  .xy-pillar-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .xy-about-hero__inner {
     padding-top: 150px;
     padding-bottom: 110px;
+  }
+}
+
+@media (max-width: 600px) {
+  .xy-pillar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .xy-timeline__row {
+    grid-template-columns: 1fr;
+    gap: 6px;
   }
 }
 </style>
