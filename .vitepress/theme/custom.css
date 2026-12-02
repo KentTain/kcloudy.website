@@ -148,6 +148,55 @@ html {
   color: var(--xy-muted);
 }
 
+/* CTA 按钮族（营销页通用；原在 HomePage scoped，随模块页新增提升为全局） */
+.xy-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: filter 0.15s ease, background-color 0.15s ease;
+}
+
+.xy-cta--primary {
+  background: var(--xy-brand-gradient);
+  color: #fff;
+}
+
+.xy-cta--primary:hover {
+  filter: brightness(1.08);
+}
+
+.xy-cta--ghost {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.xy-cta--ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.xy-cta--ghost-dark {
+  border: 1px solid var(--xy-border);
+  color: var(--xy-ink);
+}
+
+.xy-cta--ghost-dark:hover {
+  background: rgba(35, 39, 46, 0.05);
+}
+
+.xy-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.xy-cta-row--center {
+  justify-content: center;
+}
+
 /* GooeyNav 品牌化覆盖：深色药丸 + 深色粒子；goo 滤镜会把深色药丸压成黑斑，故关掉滤镜只留净样药丸 */
 .xy-goo {
   --color-1: #2b2461;

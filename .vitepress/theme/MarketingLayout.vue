@@ -69,6 +69,7 @@ const gooInitialIndex = computed(() => (page.value.relativePath === 'about.md' ?
         <div class="xy-footer__col">
           <p class="xy-footer__title">产品</p>
           <a href="/#capabilities" class="xy-footer__link">产品能力</a>
+          <a href="/modules" class="xy-footer__link">模块总览</a>
           <a href="/#scenes" class="xy-footer__link">应用场景</a>
           <a href="/handbook/" class="xy-footer__link">使用手册</a>
         </div>

@@ -7,60 +7,15 @@ import FlipCard from '../components/vuebits/FlipCard.vue';
 import GlareHover from '../components/vuebits/GlareHover.vue';
 import GradientText from '../components/vuebits/GradientText.vue';
 import HeroBackground from '../components/HeroBackground.vue';
+import { modules, moduleHref, moduleLinkLabel } from '../data/modules';
 
 const stats = [
   { to: 9, label: '业务模块', suffix: '大' },
-  { to: 103, label: '篇操作手册', suffix: '' },
+  { to: 104, label: '篇操作手册', suffix: '' },
   { to: 4, label: '端到端场景', suffix: '类' },
 ];
 
-const capabilities = [
-  {
-    title: 'AI 对话',
-    desc: '流式对话、人格档案、工具调用与表单确认，写操作双人复核不越界。',
-    img: '/handbook/assets/agent/h152f5fd0.webp',
-  },
-  {
-    title: '知识库',
-    desc: '入库审批、检索测试、带引用问答，每句回答可追溯到源文档片段。',
-    img: '/handbook/assets/knowledge/hb4cd61f7.webp',
-  },
-  {
-    title: '文档库',
-    desc: '解析切片、向量索引、多格式导入，文档从上传到可问答全程可视。',
-    img: '/handbook/assets/library/heb1fe21b.webp',
-  },
-  {
-    title: '工具与接口',
-    desc: '技能 / MCP / 接口库三类工具域，导入即测、发布即用。',
-    img: '/handbook/assets/tools/hf6562e98.webp',
-  },
-  {
-    title: '本体治理',
-    desc: '可视化建模、SKOS 概念、规则推理与版本发布，语义资产全生命周期。',
-    img: '/handbook/assets/ontology/hed73bd14.webp',
-  },
-  {
-    title: '元数据',
-    desc: '资产检索、血缘关系、术语指标与质控观测，数据资产一目了然。',
-    img: '/handbook/assets/metadata/h52910fdf.webp',
-  },
-  {
-    title: '流程审批',
-    desc: '拖拽式流程设计器、会签驳回策略、超时流转与全流程跟踪。',
-    img: '/handbook/assets/workflow/h16bb3580.webp',
-  },
-  {
-    title: '人力资源',
-    desc: '组织人事、考勤假期、招聘薪酬绩效，HR 全域数字化闭环。',
-    img: '/handbook/assets/hr/h9a57f857.webp',
-  },
-  {
-    title: '智能体编排',
-    desc: '技能装配、记忆策展、计划任务与桌面端，AI 按你的节奏工作。',
-    img: '/handbook/assets/agent/h3115001b.webp',
-  },
-];
+const capabilities = modules;
 
 const scenes = [
   {
@@ -162,11 +117,14 @@ const scenes = [
                 <div class="xy-cap-back">
                   <p class="xy-cap-back__eyebrow">{{ cap.title }}</p>
                   <p class="xy-cap-back__desc">{{ cap.desc }}</p>
-                  <a href="/handbook/" class="xy-cap-back__link">查看使用手册 →</a>
+                  <a :href="moduleHref(cap)" class="xy-cap-back__link">{{ moduleLinkLabel(cap) }} →</a>
                 </div>
               </template>
             </FlipCard>
           </AnimatedContent>
+        </div>
+        <div class="xy-cap-more">
+          <a href="/modules" class="xy-scene__link">浏览九大模块详情 →</a>
         </div>
       </div>
     </section>
@@ -288,44 +246,6 @@ const scenes = [
   gap: 16px;
 }
 
-.xy-cta {
-  display: inline-flex;
-  align-items: center;
-  padding: 12px 28px;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: filter 0.15s ease, background-color 0.15s ease;
-}
-
-.xy-cta--primary {
-  background: var(--xy-brand-gradient);
-  color: #fff;
-}
-
-.xy-cta--primary:hover {
-  filter: brightness(1.08);
-}
-
-.xy-cta--ghost {
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  color: rgba(255, 255, 255, 0.95);
-}
-
-.xy-cta--ghost:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.xy-cta--ghost-dark {
-  border: 1px solid var(--xy-border);
-  color: var(--xy-ink);
-}
-
-.xy-cta--ghost-dark:hover {
-  background: rgba(35, 39, 46, 0.05);
-}
-
 /* 数据条 */
 .xy-stats {
   max-width: 1200px;
@@ -375,6 +295,11 @@ const scenes = [
 
 .xy-cap-cell {
   display: block;
+}
+
+.xy-cap-more {
+  margin-top: 36px;
+  text-align: center;
 }
 
 /* FlipCard 背面：深蓝紫渐变底 + 摘要 + 手册入口 */
