@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import AnimatedContent from '../components/vuebits/AnimatedContent.vue';
 import BlurText from '../components/vuebits/BlurText.vue';
 import DecryptedText from '../components/vuebits/DecryptedText.vue';
@@ -59,6 +62,91 @@ const milestones = [
   },
   { date: '现在', title: '持续演进', desc: '端到端场景剧本与数据治理能力持续加厚。' },
 ];
+
+/* 平台演进时间轴：GSAP ScrollTrigger——桌面横轴 scaleX scrub 生长 + 节点弹出 + 卡片浮入；移动端竖轴 */
+const gtRoot = useTemplateRef<HTMLElement>('gtRoot');
+let gtCtx: gsap.Context | null = null;
+
+onMounted(() => {
+  const root = gtRoot.value;
+  if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gtCtx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    // 桌面横轴：线从左往右生长，卡片自下浮入
+    mm.add('(min-width: 900px)', () => {
+      gsap.fromTo(
+        '.xy-gtimeline__progress',
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: { trigger: root, start: 'top 78%', end: 'bottom 78%', scrub: 0.6 },
+        },
+      );
+      root.querySelectorAll('[data-gtl-card]').forEach((el, i) => {
+        gsap.fromTo(
+          el,
+          { y: i % 2 === 0 ? -32 : 32, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: { trigger: el, start: 'top 88%' },
+          },
+        );
+      });
+    });
+
+    // 移动端竖轴：线自上而下生长，卡片自右滑入
+    mm.add('(max-width: 899px)', () => {
+      gsap.fromTo(
+        '.xy-gtimeline__progress',
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: { trigger: root, start: 'top 75%', end: 'bottom 75%', scrub: 0.6 },
+        },
+      );
+      root.querySelectorAll('[data-gtl-card]').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { x: 32, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.6,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: { trigger: el, start: 'top 88%' },
+          },
+        );
+      });
+    });
+
+    // 节点弹出（横竖轴通用）
+    mm.add('(min-width: 0px)', () => {
+      root.querySelectorAll('[data-gtl-node]').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { scale: 0, opacity: 0 },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.5,
+            ease: 'back.out(2.4)',
+            scrollTrigger: { trigger: el, start: 'top 88%' },
+          },
+        );
+      });
+    });
+  }, root);
+});
+
+onBeforeUnmount(() => gtCtx?.revert());
 </script>
 
 <template>
@@ -134,12 +222,25 @@ const milestones = [
         <p class="xy-eyebrow">Journey</p>
         <h2 class="xy-section-title xy-section-title--lg">平台演进</h2>
         <p class="xy-section-desc">从首个发行版到体系化交付，每一步都落在真实的版本与文档上。</p>
-        <div class="xy-timeline">
-          <div v-for="m in milestones" :key="m.date" class="xy-timeline__row">
-            <span class="xy-timeline__date">{{ m.date }}</span>
-            <div class="xy-timeline__body">
-              <h3 class="xy-timeline__title">{{ m.title }}</h3>
-              <p class="xy-timeline__desc">{{ m.desc }}</p>
+        <div class="xy-gtimeline" ref="gtRoot">
+          <div class="xy-gtimeline__track"><span class="xy-gtimeline__progress" /></div>
+          <div v-for="(m, i) in milestones" :key="m.date" class="xy-gtimeline__item">
+            <div class="xy-gtimeline__zone xy-gtimeline__zone--top">
+              <div v-if="i % 2 === 0" class="xy-gtimeline__card" :data-gtl-card="m.date">
+                <span class="xy-gtimeline__date">{{ m.date }}</span>
+                <h3 class="xy-gtimeline__title">{{ m.title }}</h3>
+                <p class="xy-gtimeline__desc">{{ m.desc }}</p>
+              </div>
+            </div>
+            <div class="xy-gtimeline__rail">
+              <span class="xy-gtimeline__node" :data-gtl-node="m.date" />
+            </div>
+            <div class="xy-gtimeline__zone xy-gtimeline__zone--bottom">
+              <div v-if="i % 2 === 1" class="xy-gtimeline__card" :data-gtl-card="m.date">
+                <span class="xy-gtimeline__date">{{ m.date }}</span>
+                <h3 class="xy-gtimeline__title">{{ m.title }}</h3>
+                <p class="xy-gtimeline__desc">{{ m.desc }}</p>
+              </div>
             </div>
           </div>
         </div>
@@ -216,41 +317,104 @@ const milestones = [
   margin-bottom: 14px;
 }
 
-/* 平台演进时间线 */
-.xy-timeline {
-  display: flex;
-  flex-direction: column;
-  max-width: 720px;
-}
-
-.xy-timeline__row {
-  display: grid;
-  grid-template-columns: 110px 1fr;
-  gap: 24px;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--xy-border);
+/* 平台演进时间轴：桌面横向之字形（卡片上下交错），GSAP 轴线 scaleX scrub 生长；移动端回退竖排 */
+.xy-gtimeline {
   position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
 }
 
-.xy-timeline__row:last-child {
-  border-bottom: none;
+.xy-gtimeline__track {
+  position: absolute;
+  top: 189px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 2px;
+  background: var(--xy-border);
 }
 
-.xy-timeline__date {
+.xy-gtimeline__progress {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: linear-gradient(90deg, var(--xy-sky), var(--xy-violet));
+  transform-origin: left;
+}
+
+.xy-gtimeline__item {
+  position: relative;
+  display: grid;
+  grid-template-rows: 170px 40px 170px;
+}
+
+.xy-gtimeline__zone {
+  display: flex;
+}
+
+.xy-gtimeline__zone--top {
+  align-items: flex-end;
+  padding-bottom: 16px;
+}
+
+.xy-gtimeline__zone--bottom {
+  align-items: flex-start;
+  padding-top: 16px;
+}
+
+.xy-gtimeline__rail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.xy-gtimeline__node {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #fff;
+  border: 3px solid var(--xy-sky);
+  box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.14);
+}
+
+.xy-gtimeline__card {
+  background: #fff;
+  border: 1px solid var(--xy-border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  height: 100%;
+  box-shadow: 0 2px 12px rgba(19, 26, 61, 0.06);
+  transition:
+    border-color 0.2s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.xy-gtimeline__card:hover {
+  border-color: var(--xy-sky);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(19, 26, 61, 0.12);
+}
+
+.xy-gtimeline__date {
+  display: inline-block;
   font-size: 15px;
   font-weight: 700;
-  color: #0284c7;
-  padding-top: 2px;
+  background: var(--xy-brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 6px;
 }
 
-.xy-timeline__title {
+.xy-gtimeline__title {
   margin: 0 0 6px;
   font-size: 18px;
   font-weight: 620;
   letter-spacing: -0.01em;
 }
 
-.xy-timeline__desc {
+.xy-gtimeline__desc {
   margin: 0;
   font-size: 14.5px;
   line-height: 1.7;
@@ -322,7 +486,7 @@ const milestones = [
   text-underline-offset: 4px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 899px) {
   .xy-scope-grid,
   .xy-contact-grid {
     grid-template-columns: 1fr;
@@ -331,16 +495,62 @@ const milestones = [
   .xy-pillar-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  /* 时间轴移动端：回退竖排（轴线靠左，卡片全部右侧） */
+  .xy-gtimeline {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .xy-gtimeline__track {
+    top: 0;
+    bottom: 0;
+    left: 7px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .xy-gtimeline__progress {
+    background: linear-gradient(180deg, var(--xy-sky), var(--xy-violet));
+    transform-origin: top;
+  }
+
+  .xy-gtimeline__item {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    grid-template-rows: none;
+    padding: 10px 0;
+  }
+
+  .xy-gtimeline__zone {
+    height: auto;
+    padding: 0;
+  }
+
+  .xy-gtimeline__zone--top {
+    grid-column: 2;
+    grid-row: 1;
+    align-items: flex-start;
+  }
+
+  .xy-gtimeline__zone--bottom {
+    grid-column: 2;
+    grid-row: 2;
+    align-items: flex-start;
+  }
+
+  .xy-gtimeline__rail {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-items: flex-start;
+    padding-top: 16px;
+  }
 }
 
 @media (max-width: 600px) {
   .xy-pillar-grid {
     grid-template-columns: 1fr;
-  }
-
-  .xy-timeline__row {
-    grid-template-columns: 1fr;
-    gap: 6px;
   }
 }
 </style>
