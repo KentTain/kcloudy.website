@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import AnimatedContent from '../components/vuebits/AnimatedContent.vue';
+import BlurText from '../components/vuebits/BlurText.vue';
+import DecryptedText from '../components/vuebits/DecryptedText.vue';
 import HeroBackground from '../components/HeroBackground.vue';
 
 const businessPills = ['信息技术咨询', '软件开发', 'AI 智能体应用'];
@@ -61,14 +63,19 @@ const milestones = [
 
 <template>
   <div>
-    <section class="xy-about-hero">
+    <section class="xy-hero">
       <HeroBackground />
-      <div class="xy-container xy-about-hero__inner">
+      <div class="xy-hero__content">
         <p class="xy-eyebrow xy-eyebrow--light">About Us</p>
-        <h1 class="xy-about-title">鑫亚（深圳）企业管理咨询有限公司</h1>
-        <p class="xy-about-lead">
-          我们相信，企业 AI 的价值不在炫技，而在把事办成。鑫亚聚焦企业 AI 中台的落地，
-          让对话、知识、治理与流程在同一个平台里闭环。
+        <h1 class="xy-hero__title">
+          <BlurText text="鑫亚（深圳）企业管理咨询有限公司" :delay="120" animate-by="letters" :threshold="0.1" />
+        </h1>
+        <p class="xy-hero__slogan">
+          <DecryptedText
+            text="企业 AI 的价值不在炫技，而在把事办成 —— 让对话、知识、治理与流程在同一个平台里闭环"
+            :speed="45"
+            animate-on="view"
+          />
         </p>
         <div class="xy-about-pills">
           <span v-for="pill in businessPills" :key="pill" class="xy-about-pill">{{ pill }}</span>
@@ -160,35 +167,7 @@ const milestones = [
 </template>
 
 <style scoped>
-.xy-about-hero {
-  position: relative;
-  overflow: hidden;
-  background: var(--xy-hero-gradient);
-}
-
-.xy-about-hero__inner {
-  position: relative;
-  z-index: 1;
-  padding-top: 180px;
-  padding-bottom: 140px;
-}
-
-.xy-about-title {
-  font-size: clamp(28px, 4vw, 46px);
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  color: rgba(255, 255, 255, 0.95);
-  margin: 0 0 20px;
-}
-
-.xy-about-lead {
-  font-size: 18px;
-  line-height: 1.75;
-  color: rgba(255, 255, 255, 0.78);
-  max-width: 720px;
-  margin: 0 0 28px;
-}
+/* Hero 基础原语在 custom.css 全局（与首页同源） */
 
 .xy-about-pills {
   display: flex;
@@ -351,11 +330,6 @@ const milestones = [
 
   .xy-pillar-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .xy-about-hero__inner {
-    padding-top: 150px;
-    padding-bottom: 110px;
   }
 }
 

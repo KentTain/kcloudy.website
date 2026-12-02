@@ -18,6 +18,10 @@ const stats = [
 /* Bento 拼贴：首个模块（AI 对话）作 2×2 主卡，其余 8 个 1×1 铺满 4×3 网格 */
 const [flagship, ...restModules] = modules;
 
+/* 主卡加厚版描述（首页专用；完整功能见 /modules/agent） */
+const flagshipDesc =
+  '人格档案随选，模型与五档推理可调；知识库与文档限定引用，回答逐句可溯源。工具调用过程可视、表格结果直出，写操作下发表单卡，人工确认后才真正执行——AI 只在你确认的边界内动手。';
+
 const mainScene = {
   title: '知识库问答全链路',
   desc: '上传文档 → 解析切片 → 提交入库 → 审批通过 → 带引用问答，每一步都有明确完成判定，回答逐句可溯源。',
@@ -96,12 +100,10 @@ const sceneChips = [
             <FlipCard>
               <template #front>
                 <a :href="moduleHref(flagship)" class="xy-card xy-btile xy-btile--main">
-                  <div class="xy-btile__imgwrap">
-                    <img :src="flagship.img" :alt="flagship.title" loading="lazy" />
-                  </div>
-                  <div class="xy-btile__body">
+                  <img class="xy-btile__fullimg" :src="flagship.img" :alt="flagship.title" loading="lazy" />
+                  <div class="xy-btile__scrim">
                     <h3 class="xy-btile__title">{{ flagship.title }}</h3>
-                    <p class="xy-btile__desc">{{ flagship.desc }}</p>
+                    <p class="xy-btile__desc">{{ flagshipDesc }}</p>
                     <span class="xy-btile__link">了解详情 →</span>
                   </div>
                 </a>
@@ -110,7 +112,7 @@ const sceneChips = [
                 <div class="xy-btile-back xy-btile-back--main">
                   <p class="xy-btile-back__title">{{ flagship.title }}</p>
                   <p class="xy-btile-back__desc">{{ flagship.desc }}</p>
-                  <span class="xy-btile-back__link">了解详情 →</span>
+                  <a :href="moduleHref(flagship)" class="xy-btile-back__link">了解详情 →</a>
                 </div>
               </template>
             </FlipCard>
@@ -138,7 +140,7 @@ const sceneChips = [
                 <div class="xy-btile-back">
                   <p class="xy-btile-back__title">{{ mod.title }}</p>
                   <p class="xy-btile-back__desc">{{ mod.desc }}</p>
-                  <span class="xy-btile-back__link">了解详情 →</span>
+                  <a :href="moduleHref(mod)" class="xy-btile-back__link">了解详情 →</a>
                 </div>
               </template>
             </FlipCard>
@@ -337,6 +339,12 @@ const sceneChips = [
   font-size: 14px;
   font-weight: 600;
   color: #7dd3fc;
+  text-decoration: none;
+}
+
+.xy-btile-back__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .xy-btile-back--main {
@@ -386,19 +394,38 @@ const sceneChips = [
 }
 
 /* 主卡：更大图文与标题 */
-/* 主卡：大图绝对定位撑满图区（flex 拉伸会失真），图文纵向分层 */
-.xy-btile--main .xy-btile__imgwrap {
+/* 主卡：截图全幅铺满整卡，文字压在底部渐变遮罩上（消除留白，图占面积最大化） */
+.xy-btile--main {
   position: relative;
-  flex: 1;
-  min-height: 240px;
+  min-height: 420px;
 }
 
-.xy-btile--main .xy-btile__imgwrap img {
+.xy-btile__fullimg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: none;
+}
+
+.xy-btile__scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 72px 26px 24px;
+  background: linear-gradient(
+    180deg,
+    rgba(19, 26, 61, 0) 0%,
+    rgba(19, 26, 61, 0.62) 42%,
+    rgba(19, 26, 61, 0.96) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #fff;
 }
 
 .xy-btile--main .xy-btile__body {
@@ -412,7 +439,12 @@ const sceneChips = [
 
 .xy-btile--main .xy-btile__desc {
   font-size: 15px;
-  -webkit-line-clamp: 3;
+  color: rgba(255, 255, 255, 0.85);
+  -webkit-line-clamp: 4;
+}
+
+.xy-btile--main .xy-btile__link {
+  color: #7dd3fc;
 }
 
 /* 场景预览 */

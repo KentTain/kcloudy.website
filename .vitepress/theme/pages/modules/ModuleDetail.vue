@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import AnimatedContent from '../../components/vuebits/AnimatedContent.vue';
+import BlurText from '../../components/vuebits/BlurText.vue';
+import DecryptedText from '../../components/vuebits/DecryptedText.vue';
 import GradientText from '../../components/vuebits/GradientText.vue';
 import HeroBackground from '../../components/HeroBackground.vue';
 import { modules, moduleHref, type ModuleInfo } from '../../data/modules';
@@ -39,13 +41,17 @@ function relatedModule(slug: string): ModuleInfo {
 
 <template>
   <div>
-    <!-- Hero：模块一句话定位 -->
-    <section class="xy-aghero">
+    <!-- Hero：与首页同版式同动画（BlurText 标题 + DecryptedText 文案） -->
+    <section class="xy-hero">
       <HeroBackground />
-      <div class="xy-container xy-aghero__inner">
+      <div class="xy-hero__content">
         <p class="xy-eyebrow xy-eyebrow--light">{{ props.eyebrow }}</p>
-        <h1 class="xy-aghero__title">{{ props.title }}</h1>
-        <p class="xy-aghero__lead">{{ props.lead }}</p>
+        <h1 class="xy-hero__title">
+          <BlurText :text="props.title" :delay="120" animate-by="letters" :threshold="0.1" />
+        </h1>
+        <p class="xy-hero__slogan">
+          <DecryptedText :text="props.lead" :speed="45" animate-on="view" />
+        </p>
         <div class="xy-cta-row">
           <a :href="props.handbookHref" class="xy-cta xy-cta--primary">查看操作手册</a>
           <a href="/modules" class="xy-cta xy-cta--ghost">返回模块总览</a>
@@ -132,38 +138,7 @@ function relatedModule(slug: string): ModuleInfo {
 </template>
 
 <style scoped>
-.xy-aghero {
-  position: relative;
-  min-height: 420px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background: var(--xy-hero-gradient);
-}
-
-.xy-aghero__inner {
-  position: relative;
-  z-index: 1;
-  padding-top: 150px;
-  padding-bottom: 96px;
-}
-
-.xy-aghero__title {
-  font-size: clamp(30px, 4.6vw, 52px);
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  color: rgba(255, 255, 255, 0.95);
-  margin: 0 0 18px;
-}
-
-.xy-aghero__lead {
-  font-size: 17px;
-  line-height: 1.75;
-  color: rgba(255, 255, 255, 0.78);
-  max-width: 720px;
-  margin: 0 0 32px;
-}
+/* Hero 基础原语在 custom.css 全局（与首页同源） */
 
 /* 功能行：图文交替（复用首页场景行节奏） */
 .xy-feats {
@@ -287,13 +262,6 @@ function relatedModule(slug: string): ModuleInfo {
 
   .xy-feat-row--flip .xy-feat__img {
     order: 2;
-  }
-}
-
-@media (max-width: 600px) {
-  .xy-aghero__inner {
-    padding-top: 130px;
-    padding-bottom: 80px;
   }
 }
 </style>
