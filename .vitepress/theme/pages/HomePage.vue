@@ -111,7 +111,7 @@ const sceneChips = [
               <template #back>
                 <div class="xy-btile-back xy-btile-back--main">
                   <p class="xy-btile-back__title">{{ flagship.title }}</p>
-                  <p class="xy-btile-back__desc">{{ flagship.desc }}</p>
+                  <p class="xy-btile-back__desc">{{ flagshipDesc }}</p>
                   <a :href="moduleHref(flagship)" class="xy-btile-back__link">了解详情 →</a>
                 </div>
               </template>
