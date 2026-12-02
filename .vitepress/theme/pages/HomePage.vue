@@ -12,7 +12,7 @@ import { modules, moduleHref, moduleLinkLabel } from '../data/modules';
 const stats = [
   { to: 9, label: '业务模块', suffix: '大' },
   { to: 104, label: '篇操作手册', suffix: '' },
-  { to: 4, label: '端到端场景', suffix: '类' },
+  { to: 5, label: '端到端场景', suffix: '类' },
 ];
 
 const capabilities = modules;
@@ -134,7 +134,7 @@ const scenes = [
       <div class="xy-container">
         <p class="xy-eyebrow">Scenarios</p>
         <h2 class="xy-section-title xy-section-title--lg">照着手册，当天跑通完整业务</h2>
-        <p class="xy-section-desc">四篇端到端场景剧本把多个模块串成完整业务，每一步都有明确完成判定。</p>
+        <p class="xy-section-desc">五篇端到端场景剧本把多个模块串成完整业务，每一步都有明确完成判定。</p>
         <div class="xy-scenes">
           <AnimatedContent
             v-for="(scene, i) in scenes"
@@ -148,7 +148,7 @@ const scenes = [
             <div class="xy-scene__text">
               <h3 class="xy-scene__title">{{ scene.title }}</h3>
               <p class="xy-scene__desc">{{ scene.desc }}</p>
-              <a href="/handbook/scene/" class="xy-scene__link">查看场景剧本 →</a>
+              <a href="/solutions" class="xy-scene__link">查看场景剧本 →</a>
             </div>
             <GlareHover
               class-name="xy-scene-glare"
@@ -164,6 +164,9 @@ const scenes = [
               <img :src="scene.img" :alt="scene.title" class="xy-scene__img xy-scene__img--flat" loading="lazy" />
             </GlareHover>
           </AnimatedContent>
+        </div>
+        <div class="xy-cap-more">
+          <a href="/solutions" class="xy-scene__link">查看全部五篇场景剧本 →</a>
         </div>
       </div>
     </section>
