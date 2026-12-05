@@ -1,10 +1,26 @@
 <script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue';
 import AnimatedContent from '../components/vuebits/AnimatedContent.vue';
 import BlurText from '../components/vuebits/BlurText.vue';
 import DecryptedText from '../components/vuebits/DecryptedText.vue';
 import HeroBackground from '../components/HeroBackground.vue';
 
-const scenes = [
+interface SceneVideo {
+  src: string;
+  label: string;
+}
+
+interface Scene {
+  no: string;
+  title: string;
+  desc: string;
+  img: string;
+  alt: string;
+  href: string;
+  videos: SceneVideo[];
+}
+
+const scenes: Scene[] = [
   {
     no: '01',
     title: 'HR 接口库导入与会话请假单',
@@ -12,6 +28,7 @@ const scenes = [
     img: '/handbook/assets/scene/h8e4d06b0.webp',
     alt: '对话中的请假表单卡',
     href: '/handbook/scene/01',
+    videos: [{ src: '/handbook/assets/scene/01-hr-api-recording.webm', label: '操作录屏' }],
   },
   {
     no: '02',
@@ -20,6 +37,7 @@ const scenes = [
     img: '/handbook/assets/scene/h494af6e3.webp',
     alt: '带引用回答的知识库问答',
     href: '/handbook/scene/02',
+    videos: [{ src: '/handbook/assets/scene/02-kb-qa-recording.webm', label: '操作录屏' }],
   },
   {
     no: '03',
@@ -28,6 +46,7 @@ const scenes = [
     img: '/handbook/assets/ontology/h85891975.webp',
     alt: '本体映射与推荐采纳',
     href: '/handbook/scene/03',
+    videos: [{ src: '/handbook/assets/scene/03-ontology-hr-recording.webm', label: '操作录屏' }],
   },
   {
     no: '04',
@@ -36,6 +55,7 @@ const scenes = [
     img: '/handbook/assets/agent/h152f5fd0.webp',
     alt: '对话中的工具结果与表单卡',
     href: '/handbook/scene/04',
+    videos: [{ src: '/handbook/assets/scene/04-browser-agent-recording.webm', label: '操作录屏' }],
   },
   {
     no: '05',
@@ -44,8 +64,22 @@ const scenes = [
     img: '/handbook/assets/hr/h9a57f857.webp',
     alt: '人事域仪表盘',
     href: '/handbook/scene/05',
+    videos: [{ src: '/handbook/assets/scene/05-hr-smart-query-recording.webm', label: '操作录屏' }],
   },
 ];
+
+const activeScene = ref<Scene | null>(null);
+
+function closeVideo() {
+  activeScene.value = null;
+}
+
+function onKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape') closeVideo();
+}
+
+onMounted(() => window.addEventListener('keydown', onKeydown));
+onUnmounted(() => window.removeEventListener('keydown', onKeydown));
 </script>
 
 <template>
@@ -92,13 +126,32 @@ const scenes = [
               <span class="xy-scene__no">{{ scene.no }}</span>
               <h3 class="xy-scene__title">{{ scene.title }}</h3>
               <p class="xy-scene__desc">{{ scene.desc }}</p>
-              <a :href="scene.href" class="xy-scene__link">查看场景剧本 →</a>
+              <div class="xy-scene__actions">
+                <a :href="scene.href" class="xy-scene__link">查看场景剧本 →</a>
+                <button type="button" class="xy-scene__link xy-scene__video-btn" @click="activeScene = scene">
+                  ▶ 查看教学视频
+                </button>
+              </div>
             </div>
             <img :src="scene.img" :alt="scene.alt" class="xy-scene__img" loading="lazy" />
           </AnimatedContent>
         </div>
       </div>
     </section>
+
+    <!-- 教学视频弹框 -->
+    <Teleport to="body">
+      <div v-if="activeScene" class="xy-video-modal" @click.self="closeVideo">
+        <div class="xy-video-modal__card">
+          <button type="button" class="xy-video-modal__close" aria-label="关闭" @click="closeVideo">×</button>
+          <h3 class="xy-video-modal__title">{{ activeScene.title }} · 教学视频</h3>
+          <div v-for="v in activeScene.videos" :key="v.src" class="xy-video-modal__item">
+            <p v-if="activeScene.videos.length > 1" class="xy-video-modal__label">{{ v.label }}</p>
+            <video :src="v.src" class="xy-video-modal__player" controls autoplay muted playsinline></video>
+          </div>
+        </div>
+      </div>
+    </Teleport>
 
     <!-- CTA -->
     <section class="xy-section xy-ctaband">
@@ -174,6 +227,95 @@ const scenes = [
   color: #0284c7;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.xy-scene__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
+
+.xy-scene__video-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: inherit;
+}
+
+.xy-scene__video-btn:hover {
+  color: #0369a1;
+}
+
+/* 教学视频弹框 */
+.xy-video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(19, 26, 61, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.xy-video-modal__card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 28px;
+  max-width: 960px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 64px rgba(19, 26, 61, 0.28);
+}
+
+.xy-video-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.xy-video-modal__close:hover {
+  background: #e2e8f0;
+}
+
+.xy-video-modal__title {
+  margin: 0 28px 18px 0;
+  font-size: 18px;
+  font-weight: 620;
+  color: #131a3d;
+}
+
+.xy-video-modal__item + .xy-video-modal__item {
+  margin-top: 20px;
+}
+
+.xy-video-modal__label {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--xy-muted);
+}
+
+.xy-video-modal__player {
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+  background: #000000;
+  aspect-ratio: 8 / 5;
 }
 
 .xy-scene__img {
