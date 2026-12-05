@@ -66,7 +66,8 @@ function collectMarkdownFiles(srcRoot) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) {
-        if (entry.name === 'assets') continue;
+        // assets 是资产、scripts 是录屏脚本等维护材料，均不作为手册页面发布
+        if (entry.name === 'assets' || entry.name === 'scripts') continue;
         walk(full);
       } else if (entry.name.endsWith('.md') && entry.name !== 'AGENTS.md') {
         files.push(full);
