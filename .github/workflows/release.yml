@@ -1,0 +1,197 @@
+# website 官网镜像发布流水线（GitHub Actions 托管 runner；与 hr 子仓流水线同构）
+#
+# 范围：ai-frontend-website 官网静态站镜像构建推送 + master 滚动（website 单容器 8092）。
+# 主仓 platform 侧（worker02/worker01 + master .env.worker）另线独立承载，两线无依赖冲突；
+# 镜像构建上下文=主仓仓根（Dockerfile COPY docs/handbook 手册真源 + web/vue/src/website
+# 工程文件，容器内构建期执行手册同步）——因此本流水线拉主仓 main 后将子仓内容装配至
+# 挂载点再构建，官网代码版本由子仓 HEAD 锁定，手册内容版本由主仓 main 锁定。
+# 镜像命名规范见主仓 docker/AGENTS.md「镜像命名规范」节：tag={技术栈}-YYYYMMDD.运行号
+#（website 属前端线，vue- 前缀）；GitHub Release tag 保持 vYYYYMMDD.运行号。
+#
+# 触发前提：GitHub 侧 main push——本仓双推惯例（origin Gitee + github 镜像）已保证同步。
+#
+# 前置配置（一次性）：
+# 1. Settings → Environments → 新建 production + Required reviewers（deploy-master 闸门；
+#    不配置则合并即上生产，严禁）
+# 2. Secrets：
+#    GITEE_TOKEN               —— Gitee 私人令牌（projects 读；拉主仓）
+#    ALIYUN_REGISTRY_USER/PASS —— RAM 子账号（基础镜像 kcloudy-mirror、项目镜像
+#    kcloudy-project 两 namespace 读写）
+#    SSH_PRIVATE_KEY           —— master 部署私钥（专用受限账号，勿 root）
+#    SSH_USER                  —— SSH 用户名
+# 3. known_hosts：首跑经 StrictHostKeyChecking=accept-new TOFU 自动落册。
+#
+# 产物：ai-frontend-website 双 tag —— vue-YYYYMMDD.<run_number> + latest；
+#       GitHub Release —— vYYYYMMDD.<run_number>（tag 保持 v 格式，中文说明）
+# 流程：合并 main → 构建推送（自动）→ deploy-master（Environment 审批）→
+#       SSH master：publish git pull → .env.website VERSION_FRONTEND bump → pull/up website →
+#       健康检查（容器 healthy）→ create-release（Release 发布）
+# 回滚：master deploy/.env.website 的 VERSION_FRONTEND 改回旧 tag 后 up -d website
+
+name: 发布 website 官网镜像
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-main
+  cancel-in-progress: true
+
+env:
+  REGISTRY: registry.cn-zhangjiakou.aliyuncs.com
+  IMAGE: registry.cn-zhangjiakou.aliyuncs.com/kcloudy-project/ai-frontend-website
+  MAIN_REPO_DIR: main-repo
+  MOUNT_DIR: main-repo/web/vue/src/website
+
+jobs:
+  build-push:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.ver.outputs.tag }}
+      release_tag: ${{ steps.ver.outputs.release_tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 生成版本号（镜像 vue- 前缀、Release v- 前缀，同 run_number 对齐）
+        id: ver
+        run: |
+          # TAG 须在 shell 内求值：env 块不做命令替换，Actions 只预展开双花括号表达式。
+          # 命名规范见主仓 docker/AGENTS.md「镜像命名规范」节
+          TAG="vue-$(date +%Y%m%d).${GITHUB_RUN_NUMBER}"
+          RELEASE_TAG="v$(date +%Y%m%d).${GITHUB_RUN_NUMBER}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "release_tag=${RELEASE_TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: 拉主仓（Gitee @main，docs/handbook 手册真源所在分支）
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: |
+          git clone --depth 1 --branch main "https://oauth2:${GITEE_TOKEN}@gitee.com/kenttian/kcloudy.ai-platform.git" "${MAIN_REPO_DIR}"
+          # 清除 remote URL 中的 token（workspace 即弃，防御性清理仍保留）
+          git -C "${MAIN_REPO_DIR}" remote set-url origin https://gitee.com/kenttian/kcloudy.ai-platform.git
+
+      - name: 子仓内容装配至主仓挂载点（被测代码由子仓 HEAD 锁定，主仓侧同名内容整目录替换）
+        run: |
+          rm -rf "${MOUNT_DIR}"
+          mkdir -p "${MOUNT_DIR}"
+          # exclude=main-repo 必须保留：MOUNT_DIR 位于 workspace/main-repo 之内，
+          # 左侧 tar 若遍历到它会把右侧刚写出的内容再归档一层，自嵌套直至磁盘填满
+          tar -C "$GITHUB_WORKSPACE" --exclude=.git --exclude=main-repo --exclude=.github \
+            -cf - . | tar -C "${MOUNT_DIR}" -xf -
+
+      - name: 登录阿里云镜像仓库（基础镜像 FROM 亦在 kcloudy-mirror）
+        env:
+          ALIYUN_REGISTRY_USER: ${{ secrets.ALIYUN_REGISTRY_USER }}
+          ALIYUN_REGISTRY_PASS: ${{ secrets.ALIYUN_REGISTRY_PASS }}
+        run: echo "${ALIYUN_REGISTRY_PASS}" | docker login "$REGISTRY" -u "$ALIYUN_REGISTRY_USER" --password-stdin
+
+      - name: 构建镜像（构建上下文=主仓仓根，容器内构建期执行手册同步）
+        env:
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          export DOCKER_BUILDKIT=1
+          docker build \
+            --file "${MOUNT_DIR}/Dockerfile" \
+            -t "ai-frontend-website:${TAG}" \
+            "${MAIN_REPO_DIR}"
+
+      - name: 镜像冒烟（/health 自检 + 官网首页与手册区产物结构断言，推前拦截）
+        env:
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          docker run --rm --entrypoint sh "ai-frontend-website:${TAG}" -c \
+            'nginx && sleep 1 && wget -qO- http://127.0.0.1/health >/dev/null || { echo "website 镜像 /health 不通"; exit 1; }; test -f /usr/share/nginx/html/index.html && test -f /usr/share/nginx/html/handbook/index.html && test -d /usr/share/nginx/html/handbook/assets || { echo "website 镜像缺官网首页/手册产物"; exit 1; }'
+
+      - name: 打 tag 并推送（冒烟通过后才挂 registry 路径推送）
+        env:
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          docker tag "ai-frontend-website:${TAG}" "${IMAGE}:${TAG}"
+          docker tag "${IMAGE}:${TAG}" "${IMAGE}:latest"
+          docker push "${IMAGE}:${TAG}"
+          docker push "${IMAGE}:latest"
+
+  deploy-master:
+    needs: build-push
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: 准备 SSH 私钥
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          install -m 600 /dev/null ~/deploy_key
+          echo "${SSH_PRIVATE_KEY}" > ~/deploy_key
+
+      - name: master 网站滚动（publish 编排同步 + .env.website VERSION_FRONTEND bump + pull/up）
+        env:
+          TAG: ${{ needs.build-push.outputs.tag }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          ssh -i ~/deploy_key -o StrictHostKeyChecking=accept-new "${SSH_USER}@121.89.220.143" \
+            "cd /mnt/docker-images/kcloudy.publish \
+             && git pull --ff-only \
+             && docker image prune -a -f \
+             && sed -i -e '/^VERSION=[^_]/d' -e '/^VERSION_FRONTEND=/d' deploy/.env.website \
+             && echo 'VERSION_FRONTEND=${TAG}' >> deploy/.env.website \
+             && docker compose -f deploy/docker-compose.website.yml --env-file deploy/.env.website pull website \
+             && docker compose -f deploy/docker-compose.website.yml --env-file deploy/.env.website up -d website"
+
+      - name: 健康检查（容器 healthy，master 侧 docker ps 断言）
+        env:
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          ok=0
+          for i in $(seq 1 36); do
+            if ssh -i ~/deploy_key -o StrictHostKeyChecking=accept-new "${SSH_USER}@121.89.220.143" \
+              'docker ps --format "{{.Names}} {{.Status}}" | grep -qE "ai-frontend-website.*healthy"'; then
+              ok=1; break
+            fi
+            sleep 5
+          done
+          rm -f ~/deploy_key
+          [ "$ok" = 1 ] || { echo "健康检查超时（3 分钟），SSH 上 master 查 docker logs ai-frontend-website"; exit 1; }
+          echo "master 网站滚动完成：${{ needs.build-push.outputs.tag }}（ai-frontend-website healthy）"
+
+  create-release:
+    needs: [build-push, deploy-master]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: 创建 GitHub Release（tag 保持 vYYYYMMDD.<run_number> 格式，中文说明）
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IMAGE_TAG: ${{ needs.build-push.outputs.tag }}
+          RELEASE_TAG: ${{ needs.build-push.outputs.release_tag }}
+        run: |
+          # Release tag 与镜像 tag 同 run_number 但格式分立（镜像 vue-、Release v-）
+          TAG="${RELEASE_TAG}"
+          if gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            echo "Release ${TAG} 已存在（上次运行已创建），跳过"
+            exit 0
+          fi
+          # 上一 Release → 本 tag 的提交清单（无上一 Release 时省略清单与对比链接）
+          PREV=$(gh release list --repo "${GITHUB_REPOSITORY}" --limit 1 --json tagName --jq '.[0].tagName' || true)
+          {
+            echo "## 本版本镜像"
+            echo "- \`registry.cn-zhangjiakou.aliyuncs.com/kcloudy-project/ai-frontend-website:${IMAGE_TAG}\`"
+            echo ""
+            echo "## 提交清单"
+            if [ -n "${PREV}" ]; then
+              # compare 用 GITHUB_SHA：Release tag 在 body 构建时尚未创建，用 tag 名会 404
+              gh api "repos/${GITHUB_REPOSITORY}/compare/${PREV}...${GITHUB_SHA}" \
+                --jq '.commits[] | "- " + (.sha[0:8] + " " + (.commit.message | split("\n")[0]))' || true
+              echo ""
+              echo "**完整对比**: [${PREV}...${TAG}](https://github.com/${GITHUB_REPOSITORY}/compare/${PREV}...${TAG})"
+            fi
+          } > body.md
+          gh release create "${TAG}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --target "${GITHUB_SHA}" \
+            --title "${TAG}" \
+            --notes-file body.md

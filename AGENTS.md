@@ -32,7 +32,7 @@
 
 ## 构建与部署
 
-官网镜像由主仓 CI（`.github/workflows/release.yml`）构建：构建上下文 = 主仓仓根（`COPY docs/handbook` 手册真源 + `COPY web/vue/src/website` 即本仓挂载点），容器内构建期执行手册同步，nginx 托管静态产物（cleanUrls、/health、缓存头）。部署细节见 [README.md](README.md)。
+官网镜像由**本仓 CI**（`.github/workflows/release.yml`，GitHub 侧 main push 触发）构建发布：流水线拉主仓 main（docs/handbook 手册真源）后把本仓内容装配至挂载点 `web/vue/src/website`，在主仓仓根上下文 docker build（容器内构建期执行手册同步）→ 镜像冒烟 → 推 ACR（tag `vue-YYYYMMDD.运行号`）→ deploy-master（Environment 审批）滚动 master website 容器（bump publish 仓 `.env.website`）→ GitHub Release。与主仓 platform 侧流水线独立，两线无依赖冲突。部署细节见 [README.md](README.md)。
 
 主仓侧关联（跨仓，文本路径）：`docs/handbook/AGENTS.md` §11（手册同步纪律）、`web/vue/AGENTS.md`（主仓前端导航）。
 

@@ -36,18 +36,19 @@ pnpm preview   # 预览构建产物（默认 4173；注意 sirv 启动时预扫�
 
 ## 部署
 
-**自动化（已接入发布线）**：main push 触发 `.github/workflows/release.yml`——compose 构建 `website` 镜像（同 TAG）、冒烟（/health + 产物结构断言）、推 ACR，随后 SSH master 重启 `docker-compose.website.yml`（publish 仓，`.env.website` 的 VERSION 自动 bump）并纳入健康检查。
+**自动化（本仓发布线，与主仓 platform 侧流水线独立）**：main push 触发本仓 `.github/workflows/release.yml`——拉主仓 main（手册真源所在）后把本仓内容装配至主仓挂载点 `web/vue/src/website`，以主仓仓根为构建上下文 `docker build`，冒烟（/health + 产物结构断言）后推 ACR（tag `vue-YYYYMMDD.运行号`）；deploy-master（Environment 审批）SSH master bump publish 仓 `.env.website` 的 `VERSION_FRONTEND` 并滚动 `ai-frontend-website`，健康检查通过后创建 GitHub Release。
 
 **产品手册（docs/handbook）随 website 一起上线**，没有独立的发布动作：
 
-1. 手册只改真源 `docs/handbook/`（`website/handbook/` 是生成产物，不入库），合入 main。
-2. main push 触发 `release.yml`，以仓根为构建上下文 `docker build` website 镜像：根 `.dockerignore` 整体剪除 `docs` 后用 `!docs/handbook` 放行；Dockerfile 执行 `COPY docs/handbook/ /handbook_src/` 并设 `HANDBOOK_SRC=/handbook_src`（放在 srcDir 外，避免被 VitePress 当站点内容扫描）。
-3. 容器内 `pnpm build` 先触发 `prebuild` 跑 `sync-handbook.mjs`，按 `HANDBOOK_SRC` 生成手册区，再做 `vitepress build`；手册中的死链在这一步直接使镜像构建失败。
-4. 镜像冒烟断言官网首页与 `/handbook/index.html`、`/handbook/assets/` 存在，推 ACR 后由 master 拉取并滚动 `ai-platform-website`。
+1. 手册只改真源 `docs/handbook/`（主仓，`website/handbook/` 是生成产物，不入库），合入主仓 main。
+2. 手册改动生效需触发本仓流水线：主仓手册变更合入 main 后，向本仓推一个空提交（官网代码无改动时）触发重构建——CI 构建时手册真源拉自主仓 main，本仓 HEAD 仅锁定官网代码；本仓有改动时主仓记得 bump gitlink。
+3. CI 以主仓仓根为构建上下文 `docker build` website 镜像：根 `.dockerignore` 整体剪除 `docs` 后用 `!docs/handbook` 放行；Dockerfile 执行 `COPY docs/handbook/ /handbook_src/` 并设 `HANDBOOK_SRC=/handbook_src`（放在 srcDir 外，避免被 VitePress 当站点内容扫描）。
+4. 容器内 `pnpm build` 先触发 `prebuild` 跑 `sync-handbook.mjs`，按 `HANDBOOK_SRC` 生成手册区，再做 `vitepress build`；手册中的死链在这一步直接使镜像构建失败。
+5. 镜像冒烟断言官网首页与 `/handbook/index.html`、`/handbook/assets/` 存在，推 ACR 后由 master 拉取并滚动 `ai-frontend-website`。
 
-本地验证不走 Dockerfile：`pnpm dev` / `pnpm build` 用同一个同步脚本，默认读取仓内 `docs/handbook`。
+本地验证不走 Dockerfile：在主仓工作区（挂载点）`pnpm dev` / `pnpm build` 用同一个同步脚本，默认读取主仓 `docs/handbook`。
 
-**手动构建**：仓根 `docker build -f web/vue/src/website/Dockerfile -t <tag> .`（构建上下文=仓根，手册真源 docs/handbook 在容器内同步）。
+**手动构建**：主仓仓根 `docker build -f web/vue/src/website/Dockerfile -t <tag> .`（构建上下文=主仓仓根，手册真源 docs/handbook 在容器内同步）。
 
 部署编排：publish 仓 `deploy/docker-compose.website.yml`（master 8092）+ 网关 `deploy/nginx/conf.d/20-website.conf`（www.kcloudy.com）：
 
