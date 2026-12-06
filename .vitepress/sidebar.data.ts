@@ -109,6 +109,10 @@ export const handbookSidebar: SidebarItem[] = [
       {
         "text": "文档详情四子页",
         "link": "/handbook/library/09"
+      },
+      {
+        "text": "Wiki 生成与浏览",
+        "link": "/handbook/library/10"
       }
     ]
   },
