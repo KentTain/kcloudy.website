@@ -71,6 +71,12 @@ export default withMermaid(
     },
     vite: {
       plugins: [tailwindcss()],
+      // 构建期年份常量：页脚版权年用。SSR 预渲染与客户端首帧必须同源——
+      // 渲染期直接 new Date() 会因构建时刻与浏览时刻跨年触发 hydration mismatch；
+      // 客户端挂载后再同步浏览端时钟（MarketingLayout）
+      define: {
+        __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()),
+      },
       // vitepress 客户端依赖 dayjs，但其 optimizeDeps.include 未含 dayjs
       // （vitepress 自身在 exclude 列表导致扫描器不跟进），漏优化会以原始
       // UMD 形式被引用并报 "does not provide an export named 'default'"

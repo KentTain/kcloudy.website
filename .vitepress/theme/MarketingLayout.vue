@@ -6,6 +6,14 @@ import { modules } from './data/modules';
 
 const { page } = useData();
 
+// 版权年：初始值=构建期常量（SSR 与客户端首帧同源，渲染期 new Date() 跨年会
+// 触发 hydration mismatch），挂载后同步浏览端时钟兜底跨年旧页面
+declare const __BUILD_YEAR__: number;
+const copyrightYear = ref<number>(__BUILD_YEAR__);
+onMounted(() => {
+  copyrightYear.value = new Date().getFullYear();
+});
+
 const scrolled = ref(false);
 const menuOpen = ref(false);
 
@@ -196,7 +204,7 @@ onMounted(attachDropHooks);
         </div>
       </div>
       <div class="xy-footer__legal">
-        <span>© {{ new Date().getFullYear() }} 鑫亚（深圳）企业管理咨询有限公司</span>
+        <span>© {{ copyrightYear }} 鑫亚（深圳）企业管理咨询有限公司</span>
         <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" class="xy-footer__link">
           粤ICP备2021043258号-2
         </a>

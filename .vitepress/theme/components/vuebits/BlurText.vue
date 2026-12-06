@@ -1,18 +1,29 @@
 <template>
   <p ref="rootRef" class="flex flex-wrap blur-text" :class="className">
-    <Motion
-      v-for="(segment, index) in elements"
-      :key="index"
-      tag="span"
-      :initial="fromSnapshot"
-      :animate="inView ? buildKeyframes(fromSnapshot, toSnapshots) : fromSnapshot"
-      :transition="getTransition(index)"
-      @animation-complete="handleAnimationComplete(index)"
-      style="display: inline-block; will-change: transform, filter, opacity"
-    >
-      {{ segment === ' ' ? '\u00A0' : segment }}
-      <template v-if="animateBy === 'words' && index < elements.length - 1">&nbsp;</template>
-    </Motion>
+    <!-- mounted \u524D\u6E32\u67D3\u7EAF\u6587\u672C\uFF1ASSR \u4E0E hydration \u9996\u5E27\u4E00\u81F4\u3002motion-v \u7684 Motion \u5BF9
+      initial \u5185\u8054\u6837\u5F0F\u5728 SSR \u4E0E\u5BA2\u6237\u7AEF\u7684\u5904\u7406\u4E0D\u4E00\u81F4\uFF0C\u76F4\u63A5\u53C2\u4E0E hydration \u4F1A\u89E6\u53D1
+      "Hydration completed but contains mismatches"\uFF1Bmounted \u540E\u518D\u6302\u52A8\u753B\u5206\u652F -->
+    <template v-if="!mounted">
+      <span v-for="(segment, index) in elements" :key="index" style="display: inline-block">
+        {{ segment === ' ' ? '\u00A0' : segment }}
+        <template v-if="animateBy === 'words' && index < elements.length - 1">&nbsp;</template>
+      </span>
+    </template>
+    <template v-else>
+      <Motion
+        v-for="(segment, index) in elements"
+        :key="index"
+        tag="span"
+        :initial="fromSnapshot"
+        :animate="inView ? buildKeyframes(fromSnapshot, toSnapshots) : fromSnapshot"
+        :transition="getTransition(index)"
+        @animation-complete="handleAnimationComplete(index)"
+        style="display: inline-block; will-change: transform, filter, opacity"
+      >
+        {{ segment === ' ' ? '\u00A0' : segment }}
+        <template v-if="animateBy === 'words' && index < elements.length - 1">&nbsp;</template>
+      </Motion>
+    </template>
   </p>
 </template>
 
@@ -61,10 +72,12 @@ const props = withDefaults(defineProps<BlurTextProps>(), {
 });
 
 const inView = ref(false);
+const mounted = ref(false);
 const rootRef = useTemplateRef<HTMLParagraphElement>('rootRef');
 let observer: IntersectionObserver | null = null;
 
 onMounted(() => {
+  mounted.value = true;
   if (!rootRef.value) return;
 
   observer = new IntersectionObserver(
