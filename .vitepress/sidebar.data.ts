@@ -107,7 +107,7 @@ export const handbookSidebar: SidebarItem[] = [
         "link": "/handbook/library/08"
       },
       {
-        "text": "文档详情四子页",
+        "text": "文档详情子页",
         "link": "/handbook/library/09"
       },
       {
