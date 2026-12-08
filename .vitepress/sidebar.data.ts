@@ -460,5 +460,19 @@ export const handbookSidebar: SidebarItem[] = [
     "text": "版本发布说明",
     "link": "/handbook/release/",
     "items": []
+  },
+  {
+    "text": "资源中心 · 文档转换",
+    "link": "/handbook/conversion/",
+    "items": [
+      {
+        "text": "转换规则管理",
+        "link": "/handbook/conversion/01"
+      },
+      {
+        "text": "转换任务与试跑",
+        "link": "/handbook/conversion/02"
+      }
+    ]
   }
 ];
