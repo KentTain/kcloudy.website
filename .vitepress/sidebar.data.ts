@@ -449,6 +449,10 @@ export const handbookSidebar: SidebarItem[] = [
       {
         "text": "HR 智能问数",
         "link": "/handbook/scene/05"
+      },
+      {
+        "text": "请假审批流全链",
+        "link": "/handbook/scene/06"
       }
     ]
   },
