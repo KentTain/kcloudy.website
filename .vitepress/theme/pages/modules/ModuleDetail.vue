@@ -53,7 +53,7 @@ function relatedModule(slug: string): ModuleInfo {
           <DecryptedText :text="props.lead" :speed="45" animate-on="view" />
         </p>
         <div class="xy-cta-row">
-          <a :href="props.handbookHref" class="xy-cta xy-cta--primary">查看操作手册</a>
+          <a :href="props.handbookHref" class="xy-cta xy-cta--primary">查看使用手册</a>
           <a href="/modules" class="xy-cta xy-cta--ghost">返回模块总览</a>
         </div>
       </div>

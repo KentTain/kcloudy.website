@@ -1,7 +1,7 @@
 /**
  * docs/handbook → website/handbook 同步脚本。
  *
- * docs/handbook 是操作手册唯一内容真源（docs/handbook/AGENTS.md）；
+ * docs/handbook 是使用手册唯一内容真源（docs/handbook/AGENTS.md）；
  * 本脚本在 dev/build 前把真源拷贝为站点内容：
  *  1. 剥离 HTML 注释（走查状态/截图占位等内部信息不外泄）
  *  2. 章节 README.md 改写为 index.md（VitePress 目录索引）

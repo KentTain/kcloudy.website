@@ -1,6 +1,6 @@
 # website/ — 鑫亚企业产品网站（VitePress）
 
-面向访客的产品官网与操作手册文档区，部署于 www.kcloudy.com。
+面向访客的产品官网与使用手册文档区，部署于 www.kcloudy.com。
 
 ## 结构
 
@@ -32,7 +32,7 @@ pnpm preview   # 预览构建产物（默认 4173；注意 sirv 启动时预扫�
 | ---------- | ---- | ------------------ |
 | 页面链接 `/handbook/{章节}/{序号}` | `theme/data/modules.ts`、`pages/HomePage.vue`、`pages/SolutionsPage.vue`、`pages/modules/*Page.vue` | 页面改编号或删除、章节目录改名 |
 | 截图 `/handbook/assets/{章节}/h{哈希}.webp`（哈希 = md5(真源相对路径) 前 8 位） | 同上 | 截图改名、移动、删除 |
-| 「篇操作手册」统计 | `pages/HomePage.vue` 的 `stats` | 手册增删页面 |
+| 「篇使用手册」统计 | `pages/HomePage.vue` 的 `stats` | 手册增删页面 |
 
 ## 部署
 

@@ -11,7 +11,7 @@ import { modules, moduleHref } from '../data/modules';
 
 const stats = [
   { to: 9, label: '业务模块', suffix: '大' },
-  { to: 104, label: '篇操作手册', suffix: '' },
+  { to: 104, label: '篇使用手册', suffix: '' },
   { to: 5, label: '端到端场景', suffix: '类' },
 ];
 
@@ -193,7 +193,7 @@ const sceneChips = [
     <!-- CTA -->
     <section class="xy-section xy-cta-band">
       <h2 class="xy-section-title xy-section-title--lg xy-cta-band__title">从第一句对话开始，把事办成</h2>
-      <p class="xy-cta-band__desc">打开操作手册，每个任务都写清楚在哪做、怎么做、做到什么程度算完成。</p>
+      <p class="xy-cta-band__desc">打开使用手册，每个任务都写清楚在哪做、怎么做、做到什么程度算完成。</p>
       <div class="xy-hero__cta">
         <a href="/handbook/" class="xy-cta xy-cta--primary">开始阅读手册</a>
         <a href="mailto:tianchangjun@outlook.com" class="xy-cta xy-cta--ghost-dark">联系我们</a>
