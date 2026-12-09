@@ -66,6 +66,24 @@ const scenes: Scene[] = [
     href: '/handbook/scene/05',
     videos: [{ src: '/handbook/assets/scene/05-hr-smart-query-recording.webm', label: '操作录屏' }],
   },
+  {
+    no: '06',
+    title: '请假审批流全链',
+    desc: '走通「发起 → 条件分支路由 → 审批 → 接口自动扣假 → 结果核对」的流程链，条件分支按请假天数自动路由审批人。',
+    img: '/handbook/assets/workflow/h17bf8faf.webp',
+    alt: '请假审批流画布',
+    href: '/handbook/scene/06',
+    videos: [{ src: '/handbook/assets/scene/06-leave-approval-recording.webm', label: '操作录屏' }],
+  },
+  {
+    no: '07',
+    title: '文档解析与转换全链',
+    desc: '配置解析引擎与转换规则后，上传文档自动解析、按绑定规则自动转换，确认后直接产出模板化新文档。',
+    img: '/handbook/assets/scene/hcaddbac0.webp',
+    alt: '转换任务详情抽屉',
+    href: '/handbook/scene/07',
+    videos: [{ src: '/handbook/assets/scene/07-document-parse-convert-recording.webm', label: '操作录屏' }],
+  },
 ];
 
 const activeScene = ref<Scene | null>(null);
@@ -94,7 +112,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
         </h1>
         <p class="xy-hero__slogan">
           <DecryptedText
-            text="五篇剧本把多个模块串成完整业务 —— 照着手册，当天跑通"
+            text="七篇剧本把多个模块串成完整业务 —— 照着手册，当天跑通"
             :speed="45"
             animate-on="view"
           />
@@ -110,7 +128,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
     <section class="xy-section">
       <div class="xy-container">
         <p class="xy-eyebrow">Playbooks</p>
-        <h2 class="xy-section-title xy-section-title--lg">五篇剧本，五种把事办成的方式</h2>
+        <h2 class="xy-section-title xy-section-title--lg">七篇剧本，七种把事办成的方式</h2>
         <p class="xy-section-desc">每个剧本都是一份可执行的操作序列，涉及角色、前置条件与验证结果俱全。</p>
         <div class="xy-scenes">
           <AnimatedContent

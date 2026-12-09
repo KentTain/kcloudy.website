@@ -11,7 +11,7 @@ import { modules, moduleHref } from '../data/modules';
 
 const stats = [
   { to: 9, label: '业务模块', suffix: '大' },
-  { to: 104, label: '篇使用手册', suffix: '' },
+  { to: 106, label: '篇使用手册', suffix: '' },
   { to: 5, label: '端到端场景', suffix: '类' },
 ];
 
@@ -157,7 +157,7 @@ const sceneChips = [
       <div class="xy-container">
         <p class="xy-eyebrow">Scenarios</p>
         <h2 class="xy-section-title xy-section-title--lg">照着手册，当天跑通完整业务</h2>
-        <p class="xy-section-desc">五篇端到端场景剧本把多个模块串成完整业务，每一步都有明确完成判定。</p>
+        <p class="xy-section-desc">七篇端到端场景剧本把多个模块串成完整业务，每一步都有明确完成判定。</p>
         <AnimatedContent :distance="48" :duration="0.8" :initial-opacity="0" class="xy-scene-row">
           <div class="xy-scene__text">
             <h3 class="xy-scene__title">{{ mainScene.title }}</h3>
@@ -185,7 +185,7 @@ const sceneChips = [
           </a>
         </div>
         <div class="xy-cap-more">
-          <a href="/solutions" class="xy-scene__link">查看全部五篇场景剧本 →</a>
+          <a href="/solutions" class="xy-scene__link">查看全部七篇场景剧本 →</a>
         </div>
       </div>
     </section>

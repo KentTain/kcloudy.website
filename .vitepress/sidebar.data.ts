@@ -457,6 +457,10 @@ export const handbookSidebar: SidebarItem[] = [
       {
         "text": "请假审批流全链",
         "link": "/handbook/scene/06"
+      },
+      {
+        "text": "文档解析与转换全链",
+        "link": "/handbook/scene/07"
       }
     ]
   },
