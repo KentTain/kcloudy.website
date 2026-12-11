@@ -29,6 +29,7 @@ export default withMermaid(
         { text: '产品能力', link: '/#capabilities' },
         { text: '应用场景', link: '/#scenes' },
         { text: '使用手册', link: '/handbook/' },
+        { text: '组件示例', link: 'https://demo.kcloudy.com' },
         { text: '关于我们', link: '/about' },
       ],
       outline: { level: [2, 3], label: '本页目录' },
