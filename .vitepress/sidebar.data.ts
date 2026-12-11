@@ -117,6 +117,10 @@ export const handbookSidebar: SidebarItem[] = [
       {
         "text": "解析与转换配置",
         "link": "/handbook/library/11"
+      },
+      {
+        "text": "模板库与文档模板",
+        "link": "/handbook/library/12"
       }
     ]
   },
