@@ -474,6 +474,20 @@ export const handbookSidebar: SidebarItem[] = [
     "items": []
   },
   {
+    "text": "资源中心 · 文档批处理",
+    "link": "/handbook/batch/",
+    "items": [
+      {
+        "text": "批次定义与配置",
+        "link": "/handbook/batch/01"
+      },
+      {
+        "text": "发起批次与结果",
+        "link": "/handbook/batch/02"
+      }
+    ]
+  },
+  {
     "text": "资源中心 · 文档转换",
     "link": "/handbook/conversion/",
     "items": [
