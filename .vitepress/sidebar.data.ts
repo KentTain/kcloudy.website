@@ -413,6 +413,10 @@ export const handbookSidebar: SidebarItem[] = [
       {
         "text": "智能体管理与用量汇总",
         "link": "/handbook/platform/06"
+      },
+      {
+        "text": "提示词中心",
+        "link": "/handbook/platform/07"
       }
     ]
   },
