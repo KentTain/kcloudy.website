@@ -196,6 +196,7 @@ const sceneChips = [
       <p class="xy-cta-band__desc">打开使用手册，每个任务都写清楚在哪做、怎么做、做到什么程度算完成。</p>
       <div class="xy-hero__cta">
         <a href="/handbook/" class="xy-cta xy-cta--primary">开始阅读手册</a>
+        <a href="https://demo.kcloudy.com" target="_blank" rel="noopener noreferrer" class="xy-cta xy-cta--ghost-dark">组件示例</a>
         <a href="mailto:tianchangjun@outlook.com" class="xy-cta xy-cta--ghost-dark">联系我们</a>
       </div>
     </section>

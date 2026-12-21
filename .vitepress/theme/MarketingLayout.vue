@@ -36,6 +36,7 @@ const gooItems = [
   { label: '产品能力', href: '/modules' },
   { label: '应用场景', href: '/solutions' },
   { label: '关于我们', href: '/about' },
+  { label: '组件示例', href: 'https://demo.kcloudy.com' },
 ];
 
 const gooInitialIndex = computed(() => {
@@ -130,7 +131,6 @@ onMounted(attachDropHooks);
             <!-- key=索引：GooeyNav 的 activeIndex 只在挂载时初始化，SPA 切页需重挂载刷新激活药丸 -->
             <GooeyNav :items="gooItems" :initial-active-index="gooInitialIndex" :key="gooInitialIndex" />
           </div>
-          <a href="https://demo.kcloudy.com" target="_blank" rel="noopener noreferrer" class="xy-cta xy-cta--nav xy-cta--ghost" @click="menuOpen = false">组件示例</a>
           <a href="/handbook/" class="xy-cta xy-cta--nav" @click="menuOpen = false">进入使用手册</a>
         </nav>
         <button
@@ -308,17 +308,6 @@ onMounted(attachDropHooks);
 
 .xy-cta--nav:hover {
   filter: brightness(1.06);
-}
-
-.xy-cta--ghost {
-  border: 1px solid var(--xy-border);
-  background: transparent;
-  color: var(--xy-ink);
-}
-
-.xy-cta--ghost:hover {
-  border-color: var(--xy-sky);
-  filter: none;
 }
 
 .xy-menu-btn {
