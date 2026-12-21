@@ -41,7 +41,41 @@ export const handbookSidebar: SidebarItem[] = [
     ]
   },
   {
-    "text": "AI 智能体",
+    "text": "应用场景",
+    "link": "/handbook/scene/",
+    "items": [
+      {
+        "text": "HR 接口库导入与会话请假单",
+        "link": "/handbook/scene/01"
+      },
+      {
+        "text": "知识库问答全链路",
+        "link": "/handbook/scene/02"
+      },
+      {
+        "text": "本体对接 HR",
+        "link": "/handbook/scene/03"
+      },
+      {
+        "text": "浏览器抓取智能体",
+        "link": "/handbook/scene/04"
+      },
+      {
+        "text": "HR 智能问数",
+        "link": "/handbook/scene/05"
+      },
+      {
+        "text": "请假审批流全链",
+        "link": "/handbook/scene/06"
+      },
+      {
+        "text": "文档解析与转换全链",
+        "link": "/handbook/scene/07"
+      }
+    ]
+  },
+  {
+    "text": "AI Harness 使用",
     "link": "/handbook/agent/",
     "items": [
       {
@@ -177,7 +211,73 @@ export const handbookSidebar: SidebarItem[] = [
     ]
   },
   {
-    "text": "本体工作区",
+    "text": "资源中心 · 文档批处理",
+    "link": "/handbook/batch/",
+    "items": [
+      {
+        "text": "批次定义与配置",
+        "link": "/handbook/batch/01"
+      },
+      {
+        "text": "发起批次与结果",
+        "link": "/handbook/batch/02"
+      }
+    ]
+  },
+  {
+    "text": "资源中心 · 文档转换",
+    "link": "/handbook/conversion/",
+    "items": [
+      {
+        "text": "转换规则管理",
+        "link": "/handbook/conversion/01"
+      },
+      {
+        "text": "转换任务与试跑",
+        "link": "/handbook/conversion/02"
+      }
+    ]
+  },
+  {
+    "text": "元数据",
+    "link": "/handbook/metadata/",
+    "items": [
+      {
+        "text": "元数据导览",
+        "link": "/handbook/metadata/01"
+      },
+      {
+        "text": "概览探索与资产详情",
+        "link": "/handbook/metadata/02"
+      },
+      {
+        "text": "血缘关系",
+        "link": "/handbook/metadata/03"
+      },
+      {
+        "text": "术语分类与指标",
+        "link": "/handbook/metadata/04"
+      },
+      {
+        "text": "域与数据产品",
+        "link": "/handbook/metadata/05"
+      },
+      {
+        "text": "质控事件与提醒",
+        "link": "/handbook/metadata/06"
+      },
+      {
+        "text": "数据洞察",
+        "link": "/handbook/metadata/07"
+      },
+      {
+        "text": "自定义属性",
+        "link": "/handbook/metadata/08"
+      }
+    ]
+  },
+  {
+    "text": "本体应用",
     "link": "/handbook/ontology/",
     "items": [
       {
@@ -235,45 +335,7 @@ export const handbookSidebar: SidebarItem[] = [
     ]
   },
   {
-    "text": "元数据",
-    "link": "/handbook/metadata/",
-    "items": [
-      {
-        "text": "元数据导览",
-        "link": "/handbook/metadata/01"
-      },
-      {
-        "text": "概览探索与资产详情",
-        "link": "/handbook/metadata/02"
-      },
-      {
-        "text": "血缘关系",
-        "link": "/handbook/metadata/03"
-      },
-      {
-        "text": "术语分类与指标",
-        "link": "/handbook/metadata/04"
-      },
-      {
-        "text": "域与数据产品",
-        "link": "/handbook/metadata/05"
-      },
-      {
-        "text": "质控事件与提醒",
-        "link": "/handbook/metadata/06"
-      },
-      {
-        "text": "数据洞察",
-        "link": "/handbook/metadata/07"
-      },
-      {
-        "text": "自定义属性",
-        "link": "/handbook/metadata/08"
-      }
-    ]
-  },
-  {
-    "text": "流程与待办",
+    "text": "Workflow 工作流",
     "link": "/handbook/workflow/",
     "items": [
       {
@@ -303,7 +365,7 @@ export const handbookSidebar: SidebarItem[] = [
     ]
   },
   {
-    "text": "人力资源",
+    "text": "HR 系统",
     "link": "/handbook/hr/",
     "items": [
       {
@@ -439,70 +501,8 @@ export const handbookSidebar: SidebarItem[] = [
     ]
   },
   {
-    "text": "应用场景",
-    "link": "/handbook/scene/",
-    "items": [
-      {
-        "text": "HR 接口库导入与会话请假单",
-        "link": "/handbook/scene/01"
-      },
-      {
-        "text": "知识库问答全链路",
-        "link": "/handbook/scene/02"
-      },
-      {
-        "text": "本体对接 HR",
-        "link": "/handbook/scene/03"
-      },
-      {
-        "text": "浏览器抓取智能体",
-        "link": "/handbook/scene/04"
-      },
-      {
-        "text": "HR 智能问数",
-        "link": "/handbook/scene/05"
-      },
-      {
-        "text": "请假审批流全链",
-        "link": "/handbook/scene/06"
-      },
-      {
-        "text": "文档解析与转换全链",
-        "link": "/handbook/scene/07"
-      }
-    ]
-  },
-  {
     "text": "版本发布说明",
     "link": "/handbook/release/",
     "items": []
-  },
-  {
-    "text": "资源中心 · 文档批处理",
-    "link": "/handbook/batch/",
-    "items": [
-      {
-        "text": "批次定义与配置",
-        "link": "/handbook/batch/01"
-      },
-      {
-        "text": "发起批次与结果",
-        "link": "/handbook/batch/02"
-      }
-    ]
-  },
-  {
-    "text": "资源中心 · 文档转换",
-    "link": "/handbook/conversion/",
-    "items": [
-      {
-        "text": "转换规则管理",
-        "link": "/handbook/conversion/01"
-      },
-      {
-        "text": "转换任务与试跑",
-        "link": "/handbook/conversion/02"
-      }
-    ]
   }
 ];

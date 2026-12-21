@@ -25,21 +25,24 @@ const handbookDest = path.join(websiteRoot, 'handbook');
 const assetsPublic = path.join(websiteRoot, 'public', 'handbook', 'assets');
 const sidebarDest = path.join(websiteRoot, '.vitepress', 'sidebar.data.ts');
 
-// 章节展示顺序；未列出的新章节自动追加在末尾
+// 章节展示顺序；未列出的新章节自动追加在末尾。
+// 与真源 docs/handbook/AGENTS.md「侧栏菜单顺序」节保持一致，变更须两处同步
 const CHAPTER_ORDER = [
   'quickstart',
+  'scene',
   'agent',
   'library',
   'knowledge',
   'tools',
-  'ontology',
+  'batch',
+  'conversion',
   'metadata',
+  'ontology',
   'workflow',
   'hr',
   'admin',
   'platform',
   'help',
-  'scene',
   'release',
 ];
 
