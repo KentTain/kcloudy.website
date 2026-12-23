@@ -221,6 +221,10 @@ export const handbookSidebar: SidebarItem[] = [
       {
         "text": "发起批次与结果",
         "link": "/handbook/batch/02"
+      },
+      {
+        "text": "外部系统对接",
+        "link": "/handbook/batch/03"
       }
     ]
   },
