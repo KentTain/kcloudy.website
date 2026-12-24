@@ -505,8 +505,13 @@ export const handbookSidebar: SidebarItem[] = [
     ]
   },
   {
-    "text": "版本发布说明",
+    "text": "发布说明版本索引",
     "link": "/handbook/release/",
-    "items": []
+    "items": [
+      {
+        "text": "v20261224.39",
+        "link": "/handbook/release/v20261224.39"
+      }
+    ]
   }
 ];
